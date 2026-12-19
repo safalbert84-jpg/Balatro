@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="34%" r="84%">
+      <stop offset="0" stop-color="#532f78"/>
+      <stop offset=".46" stop-color="#2e1949"/>
+      <stop offset=".82" stop-color="#170d27"/>
+      <stop offset="1" stop-color="#0a0512"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="42%" r="44%">
+      <stop offset="0" stop-color="#ffd98c" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#ffd98c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde8b4"/>
+      <stop offset=".34" stop-color="#e6b451"/>
+      <stop offset=".68" stop-color="#bb842d"/>
+      <stop offset="1" stop-color="#845a1a"/>
+    </linearGradient>
+    <linearGradient id="brass2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbe2a4"/>
+      <stop offset=".5" stop-color="#d79f3c"/>
+      <stop offset="1" stop-color="#7c5317"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf6e7"/>
+      <stop offset=".5" stop-color="#f5e9d0"/>
+      <stop offset="1" stop-color="#e3d0a9"/>
+    </linearGradient>
+    <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#halo)"/>
+
+  <!-- астролябия -->
+  <g fill="none" stroke="#e3ae4a">
+    <circle cx="512" cy="512" r="458" stroke-opacity=".16" stroke-width="2.5"/>
+    <circle cx="512" cy="512" r="438" stroke-opacity=".24" stroke-width="20" stroke-dasharray="2.6 32"/>
+    <circle cx="512" cy="512" r="404" stroke-opacity=".10" stroke-width="2"/>
+  </g>
+  <g fill="#e6b451" opacity=".6">
+    <path d="M512 40 L523 68 L512 96 L501 68 Z"/>
+    <path d="M512 984 L523 956 L512 928 L501 956 Z"/>
+    <path d="M40 512 L68 501 L96 512 L68 523 Z"/>
+    <path d="M984 512 L956 501 L928 512 L956 523 Z"/>
+  </g>
+
+  <!-- тень ромба -->
+  <polygon points="512,150 792,512 512,874 232,512" fill="#000" opacity=".55" filter="url(#soft)" transform="translate(0,28)"/>
+
+  <!-- внешний латунный ромб -->
+  <polygon points="512,150 792,512 512,874 232,512" fill="url(#brass)" stroke="#5f3d12" stroke-width="8" stroke-linejoin="round"/>
+  <!-- внутренний бумажный ромб -->
+  <g transform="translate(512 512) scale(.865) translate(-512 -512)">
+    <polygon points="512,150 792,512 512,874 232,512" fill="url(#paper)" stroke="url(#brass2)" stroke-width="9" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(512 512) scale(.79) translate(-512 -512)" fill="none" stroke="#9d7c46" stroke-opacity=".5" stroke-width="3.5">
+    <polygon points="512,150 792,512 512,874 232,512"/>
+  </g>
+
+  <!-- верхний ромб-органимент -->
+  <path d="M512 205 l11 18 -11 18 -11 -18 Z" fill="#b9822c"/>
+
+  <!-- буква Т -->
+  <text x="512" y="648" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="450" fill="#1c1030">Т</text>
+
+  <!-- красный туз-пика под буквой -->
+  <text x="512" y="780" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="104" fill="#bf3520">♠</text>
+
+  <!-- зерно -->
+  <rect width="1024" height="1024" filter="url(#grain)" opacity=".9"/>
+  <!-- виньетка без рамки -->
+  <rect width="1024" height="1024" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="26"/>
+</svg>
