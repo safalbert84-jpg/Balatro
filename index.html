@@ -10,9 +10,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Туз и Судьба">
+<meta name="apple-mobile-web-app-title" content="Тихий настой">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Туз и Судьба — покерный рогалик</title>
+<title>Тихий настой — чайный рогалик</title>
 <style>
 /* ============ ТОКЕНЫ · палитра «изумруд и топаз» ============ */
 :root{
@@ -513,7 +513,7 @@ b{font-weight:700}
 .shop-note{font-size:10.5px;letter-spacing:.08em;color:var(--dim);text-align:center;margin-top:9px}
 .reroll{min-height:42px;font-size:12px}
 
-/* правила / комбинации */
+/* правила / рецепта */
 .hand-table{width:100%;border-collapse:collapse;font-size:12px;font-family:var(--serif)}
 .hand-table th{text-align:left;font-family:var(--ui);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#8c7351;padding:0 0 6px;font-weight:600}
 .hand-table td{padding:5px 0;border-top:1px dashed rgba(120,90,50,.22);color:#29473e}
@@ -561,6 +561,116 @@ b{font-weight:700}
 
 
 
+<style id="ach-style">
+/* ============ ДОСТИЖЕНИЯ ============ */
+.title-links{flex-wrap:wrap;justify-content:center;gap:10px 18px}
+#btnAchHud{font-size:15px !important;line-height:1;letter-spacing:0}
+#achToastWrap{
+  position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);
+  z-index:95;display:flex;flex-direction:column;gap:6px;align-items:stretch;
+  width:min(92vw,380px);pointer-events:none;
+}
+.ach-toast{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:11px;
+  border:1px solid var(--brass);background:linear-gradient(180deg,rgba(22,58,48,.97),rgba(8,27,22,.97));
+  box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);
+  animation:achIn .28s cubic-bezier(.2,.9,.25,1) both;
+}
+.ach-toast.out{animation:achOut .3s ease both}
+.ach-toast .ico{
+  width:38px;height:38px;flex:0 0 auto;display:grid;place-items:center;border-radius:8px;
+  background:rgba(240,195,100,.16);border:1px solid rgba(240,195,100,.5);font-size:20px;line-height:1;
+}
+.ach-toast .ttx{min-width:0}
+.ach-toast .tt{font-family:var(--ui);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:2px}
+.ach-toast .nn{font-family:var(--serif);font-size:16px;line-height:1.15;font-weight:700;color:#fff3dd}
+@keyframes achIn{from{opacity:0;transform:translateY(-16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes achOut{to{opacity:0;transform:translateY(-10px) scale(.97)}}
+
+.ach-bar{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin:2px 0 6px;border:1px solid rgba(240,195,100,.22)}
+.ach-bar i{display:block;height:100%;background:linear-gradient(90deg,#c69638,#f0c364);border-radius:3px}
+.ach-cat{font-family:var(--ui);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+.ach-cat:first-of-type{margin-top:10px}
+.ach-list{display:flex;flex-direction:column;gap:6px}
+.ach-item{
+  display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:9px;
+  border:1px solid rgba(240,195,100,.14);background:rgba(255,255,255,.025);
+}
+.ach-item .ic{
+  width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:7px;
+  background:rgba(240,195,100,.07);border:1px solid rgba(240,195,100,.2);
+  font-size:18px;line-height:1;filter:grayscale(1);opacity:.45;
+}
+.ach-item .tx{flex:1;min-width:0}
+.ach-item .nm{font-family:var(--serif);font-size:14.5px;line-height:1.15;font-weight:700;color:#a89aae}
+.ach-item .ds{font-family:var(--serif);font-size:11.5px;line-height:1.35;color:#8f80a3;margin-top:1px}
+.ach-item .mk{flex:0 0 auto;font-family:var(--ui);font-size:12px;color:#75688b;width:18px;text-align:center}
+.ach-item.got{border-color:rgba(240,195,100,.5);background:linear-gradient(180deg,rgba(240,195,100,.13),rgba(240,195,100,.03))}
+.ach-item.got .ic{filter:none;opacity:1;border-color:rgba(240,195,100,.55);background:rgba(240,195,100,.14)}
+.ach-item.got .nm{color:#ffe9b8}
+.ach-item.got .ds{color:#d6c9df}
+.ach-item.got .mk{color:var(--brass);font-size:15px}
+@media (prefers-reduced-motion:reduce){
+  .ach-toast,.ach-toast.out{animation-duration:.001ms !important}
+}
+
+</style>
+<style id="tea-style">
+.rec-how{font-family:var(--ui);font-size:10px;letter-spacing:.04em;color:#8c7351;margin-top:2px}
+.hand-table tr.hl .rec-how{color:#a32b17}
+</style>
+<style id="master-style">
+/* ============ МАСТЕРСТВО, РЕКОРДЫ, ВИЗИТКА ============ */
+#bestLine.best-btn{
+  display:flex;flex-direction:column;align-items:center;gap:1px;max-width:100%;margin:2px 0 0;padding:2px 4px;border:0;border-radius:6px;background:none;
+  font-family:var(--serif);color:#6f8d81;text-align:center;cursor:pointer;
+}
+#bestLine.best-btn .bl-rec{font-size:11.5px;letter-spacing:.08em;line-height:1.45}
+#bestLine.best-btn .bl-lvl{font-family:var(--ui);font-size:9.5px;letter-spacing:.16em;line-height:1.5;text-transform:uppercase;color:var(--brass);opacity:.85}
+#bestLine.best-btn .bl-lvl i{font-style:normal;font-size:12px;line-height:1;padding-left:2px}
+#bestLine.best-btn:active .bl-rec,#bestLine.best-btn:active .bl-lvl{color:var(--brass);opacity:1}
+
+.master-rise{
+  margin:14px 0 0;padding:12px 14px 11px;border:1px solid rgba(240,195,100,.45);border-radius:10px;
+  background:linear-gradient(180deg,rgba(240,195,100,.14),rgba(240,195,100,.03));text-align:center;
+}
+.master-rise .mr-k{font-family:var(--ui);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.master-rise .mr-v{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.1;margin:3px 0 2px;color:var(--brass-hi,#ffe8b0)}
+.master-rise .mr-v i{font-style:normal;color:#b49b6f;padding:0 10px;font-size:20px}
+.master-rise .mr-s{font-family:var(--serif);font-size:12px;line-height:1.4;color:#bdd4c9}
+
+.master-badge{
+  margin:2px 0 14px;padding:16px 14px 14px;text-align:center;border:1px solid rgba(240,195,100,.4);border-radius:12px;
+  background:radial-gradient(circle at 50% 20%,rgba(240,195,100,.16),rgba(240,195,100,.03) 70%);
+}
+.master-badge .mb-k{font-family:var(--ui);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+.master-badge .mb-v{font-family:var(--serif);font-size:56px;line-height:1;font-weight:700;color:var(--brass-hi,#ffe8b0);margin:2px 0;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.master-badge .mb-r{font-family:var(--serif);font-size:16px;color:#f3e4c5}
+
+.share-pre{
+  font-family:var(--serif);font-size:13px;line-height:1.55;white-space:pre-wrap;word-break:break-word;
+  border:1px dashed rgba(240,195,100,.35);border-radius:8px;padding:12px;color:#ffe8b0;
+  background:rgba(0,0,0,.15);user-select:text;-webkit-user-select:text;margin:0 0 12px;
+}
+
+/* компактный титул на низких экранах (например, 320×568) */
+@media (max-height: 700px){
+  #scr-title{padding:calc(12px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom))}
+  .title-inner{gap:9px}
+  .seal{display:none}
+  .wordmark{font-size:clamp(42px,13.5vw,58px)}
+  .tagline{font-size:12px;line-height:1.4;max-width:34ch}
+  #btnNew{min-height:48px;font-size:14px}
+  .title-links{gap:6px 10px}
+  .link{font-size:10.5px;letter-spacing:.1em;padding:5px 2px}
+  .fan{transform:translateX(-50%) scale(.82);transform-origin:50% 100%}
+}
+@media (max-height: 620px){
+  .title-inner{gap:7px}
+  .tagline{font-size:11px;line-height:1.35}
+}
+
+</style>
 </head>
 <body>
 <div id="app">
@@ -569,14 +679,14 @@ b{font-weight:700}
   <section id="scr-title" class="screen active">
     <div class="title-inner">
       <div class="seal" aria-hidden="true"><span>✦</span></div>
-      <p class="kicker">гадальный салон</p>
-      <h1 class="wordmark">Туз <em>&amp;</em><span class="l2">Судьба</span></h1>
-      <p class="tagline">Покерная колода против судьбы. Покупайте джокеров, перебивайте блайнды и дойдите до восьмого анте.</p>
+      <p class="kicker">чайная лавка</p>
+      <h1 class="wordmark">Тихий<span class="l2">настой</span></h1>
+      <p class="tagline">Восемь сезонов, капризные гости и тишина за прилавком. Заваривайте рецепты, выбирайте чайники и найдите свой купаж.</p>
       <button class="btn btn-brass" id="btnNew">Новая партия</button>
       <button class="btn btn-ghost" id="btnContinue" hidden>Продолжить партию</button>
       <div class="title-links">
         <button class="link" id="btnRules">Правила</button>
-        <button class="link" id="btnHands">Комбинации</button>
+        <button class="link" id="btnHands">Рецепты</button>
       </div>
       <p class="best" id="bestLine"></p>
     </div>
@@ -587,9 +697,9 @@ b{font-weight:700}
   <section id="scr-game" class="screen">
     <header id="hud">
       <div class="hud-row">
-        <div class="hud-ante">анте <span class="v" id="hudAnte">1</span><span class="v dim">/8</span></div>
+        <div class="hud-ante">сезон <span class="v" id="hudAnte">1</span><span class="v dim">/8</span></div>
         <div class="hud-aware" id="hudAware" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="hud-blind" id="hudBlind">Малый блайнт</div>
+        <div class="hud-blind" id="hudBlind">Малый заказ</div>
         <div class="hud-money" id="hudMoney">$4</div>
       </div>
       <div class="hud-row hud-main">
@@ -597,8 +707,8 @@ b{font-weight:700}
         <div class="hud-progress"><i id="hudFill"></i></div>
       </div>
       <div class="hud-row hud-foot">
-        <div class="pill" id="hudHands">руки <b>4</b></div>
-        <div class="pill" id="hudDiscards">сброс <b>3</b></div>
+        <div class="pill" id="hudHands">заварки <b>4</b></div>
+        <div class="pill" id="hudDiscards">замены <b>3</b></div>
         <button class="icon-btn" id="btnSound" aria-label="Звук">♪</button>
         <button class="icon-btn" id="btnMenu" aria-label="Меню">☰</button>
       </div>
@@ -607,22 +717,22 @@ b{font-weight:700}
     <main id="board">
       <div class="jokers" id="jokers"></div>
       <div id="table">
-        <div class="table-hint" id="tableHint">стол</div>
+        <div class="table-hint" id="tableHint">заварка</div>
         <div id="playzone"></div>
         <div id="ledger" class="idle">
-          <div class="led led-chip"><b id="ledChips">0</b><span>чипы</span></div>
+          <div class="led led-chip"><b id="ledChips">0</b><span>капли</span></div>
           <div class="led-x">×</div>
-          <div class="led led-mult"><b id="ledMult">0</b><span>мульт</span></div>
+          <div class="led led-mult"><b id="ledMult">0</b><span>крепость</span></div>
         </div>
-        <div id="handName">выберите карты</div>
+        <div id="handName">выберите ингредиенты</div>
       </div>
     </main>
 
     <footer id="dock">
       <div id="handWrap"><div id="hand"></div></div>
       <div id="controls">
-        <button class="btn btn-line" id="btnDiscard">Сброс <span class="cnt" id="discLeft">3</span></button>
-        <button class="btn btn-primary" id="btnPlay">Играть <span class="cnt" id="playLeft">4</span></button>
+        <button class="btn btn-line" id="btnDiscard">Замена <span class="cnt" id="discLeft">3</span></button>
+        <button class="btn btn-primary" id="btnPlay">Заварить <span class="cnt" id="playLeft">4</span></button>
       </div>
     </footer>
   </section>
@@ -634,7 +744,671 @@ b{font-weight:700}
 
 <script>
 
-"use strict";const t=(t,e=document)=>e.querySelector(t),e=(t,e=document)=>Array.from(e.querySelectorAll(t)),n=t=>new Promise(e=>setTimeout(e,t)),s=t=>Math.floor(Math.random()*t),a=t=>t[s(t.length)],l=(t,e,n)=>Math.max(e,Math.min(n,t)),i=t=>Math.round(t).toLocaleString("ru-RU"),o=t=>String(t).replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[t]));function c(t){const e=t.slice();for(let t=e.length-1;t>0;t--){const n=s(t+1);[e[t],e[n]]=[e[n],e[t]]}return e}const r=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;let d=!0,u=null;function h(){if(!p())return null;try{if(!u){const t=window.AudioContext||window.webkitAudioContext;if(!t)return null;u=new t}return"suspended"===u.state&&u.resume(),u}catch(t){return null}}function p(){return d&&!r}function f(t,e,n,s,a,l){const i=h();if(i)try{const o=i.currentTime+(a||0),c=i.createOscillator(),r=i.createGain();c.type=n||"sine",c.frequency.setValueAtTime(t,o),l&&c.frequency.exponentialRampToValueAtTime(l,o+e),r.gain.setValueAtTime(1e-4,o),r.gain.exponentialRampToValueAtTime(s||.05,o+.012),r.gain.exponentialRampToValueAtTime(1e-4,o+e),c.connect(r),r.connect(i.destination),c.start(o),c.stop(o+e+.03)}catch(t){}}function m(t){if(p())switch(t){case"tick":f(660,.05,"triangle",.035);break;case"untick":f(440,.05,"triangle",.03);break;case"deny":f(170,.14,"sawtooth",.035,0,110);break;case"play":f(392,.09,"triangle",.05),f(523,.1,"triangle",.045,.07);break;case"discard":f(300,.08,"triangle",.04,0,180);break;case"chip":f(880,.045,"square",.022);break;case"mult":f(587,.07,"sawtooth",.03);break;case"xj":f(740,.11,"triangle",.05,0,1110);break;case"score":f(523,.12,"triangle",.055),f(659,.12,"triangle",.055,.09),f(784,.2,"triangle",.06,.18);break;case"win":f(523,.12,"triangle",.055),f(659,.12,"triangle",.055,.11),f(784,.12,"triangle",.055,.22),f(1046,.32,"triangle",.06,.33);break;case"lose":f(330,.2,"sawtooth",.04,0,220),f(196,.4,"sawtooth",.04,.18,130);break;case"buy":f(880,.07,"triangle",.045),f(1175,.12,"triangle",.045,.06);break;case"coin":f(1319,.06,"triangle",.04),f(1760,.1,"triangle",.035,.05);break;case"shuffle":for(let t=0;t<4;t++)f(240+60*t,.04,"triangle",.03,.045*t);break;case"glass":f(1400,.06,"square",.025),f(1900,.09,"square",.02,.05),f(900,.12,"square",.02,.12)}}const g={spades:{s:"♠",red:!1,name:"Пики"},hearts:{s:"♥",red:!0,name:"Черви"},clubs:{s:"♣",red:!1,name:"Трефы"},diamonds:{s:"♦",red:!0,name:"Бубны"}},b=["spades","hearts","clubs","diamonds"],y={2:"2",3:"3",4:"4",5:"5",6:"6",7:"7",8:"8",9:"9",10:"10",11:"J",12:"Q",13:"K",14:"A"},v={2:2,3:3,4:4,5:5,6:6,7:7,8:8,9:9,10:10,11:10,12:10,13:10,14:11},k={high_card:{name:"Старшая карта",chips:5,mult:1},pair:{name:"Пара",chips:10,mult:2},two_pair:{name:"Две пары",chips:20,mult:2},three:{name:"Тройка",chips:30,mult:3},straight:{name:"Стрит",chips:30,mult:4},flush:{name:"Флеш",chips:35,mult:4},full_house:{name:"Фулл-хаус",chips:40,mult:4},four:{name:"Каре",chips:60,mult:7},straight_flush:{name:"Стрит-флеш",chips:100,mult:8},five:{name:"Пятак",chips:120,mult:12},flush_house:{name:"Флеш-хаус",chips:140,mult:14},flush_five:{name:"Флеш-пятак",chips:160,mult:16}},w=["high_card","pair","two_pair","three","straight","flush","full_house","four","straight_flush","five","flush_house","flush_five"],x=["flush","straight_flush","flush_five","flush_house"],L=8,M=15,j=2,S={common:{label:"обычный",weight:.68},uncommon:{label:"необычный",weight:.25},rare:{label:"редкий",weight:.07}},C={bonus:{name:"Закалённая",tag:"+30",desc:"+30 чипов, когда карта участвует в подсчёте."},mult:{name:"Усиленная",tag:"+4",desc:"+4 мульт, когда карта участвует в подсчёте."},glass:{name:"Стеклянная",tag:"×2",desc:"×2 мульт при подсчёте. Может разбиться и выбыть из колоды."},steel:{name:"Стальная",tag:"×1.5",desc:"×1.5 мульт, пока лежит в руке и не сыграна."},gold:{name:"Золотая",tag:"$",desc:"+$3, когда карта участвует в подсчёте."},lucky:{name:"Счастливая",tag:"✿",desc:"Может дать +20 мульт или +$20 при подсчёте."},wild:{name:"Дикая",tag:"✺",desc:"Считается любой мастью при сборке флеша."}},E=[{id:"jolly",name:"Джолли",glyph:"🃏",rarity:"common",cost:4,tint:"#f9dd9c",desc:"+4 мульт.",tags:"мульт",effect(t){t.mult+=4,t.log("+4 мульт","mult")}},{id:"cups",name:"Чаши",glyph:"♥",rarity:"common",cost:5,tint:"#f06a55",desc:"Каждая сыгранная карта ♥ даёт +3 мульт.",tags:"черви",effect(t,e){const n=e.scored.filter(t=>"hearts"===t.suit||"wild"===t.enh).length;n&&(t.mult+=3*n,t.log("+"+3*n+" мульт","mult"))}},{id:"blades",name:"Клинки",glyph:"♠",rarity:"common",cost:5,tint:"#b9c6e8",desc:"Каждая сыгранная карта ♠ даёт +3 мульт.",tags:"пики",effect(t,e){const n=e.scored.filter(t=>"spades"===t.suit||"wild"===t.enh).length;n&&(t.mult+=3*n,t.log("+"+3*n+" мульт","mult"))}},{id:"clover",name:"Клевер",glyph:"♣",rarity:"common",cost:5,tint:"#8fe3b0",desc:"Каждая сыгранная карта ♣ даёт +3 мульт.",tags:"трефы",effect(t,e){const n=e.scored.filter(t=>"clubs"===t.suit||"wild"===t.enh).length;n&&(t.mult+=3*n,t.log("+"+3*n+" мульт","mult"))}},{id:"diamonds",name:"Бубны",glyph:"♦",rarity:"common",cost:5,tint:"#ffb27a",desc:"Каждая сыгранная карта ♦ даёт +3 мульт.",tags:"бубны",effect(t,e){const n=e.scored.filter(t=>"diamonds"===t.suit||"wild"===t.enh).length;n&&(t.mult+=3*n,t.log("+"+3*n+" мульт","mult"))}},{id:"even",name:"Чётки",glyph:"⚖",rarity:"common",cost:5,tint:"#a9d8ff",desc:"Каждая сыгранная чётная карта (2, 4, 6, 8, 10) даёт +3 мульт.",tags:"чётные",effect(t,e){const n=e.scored.filter(t=>t.rank<=10&&t.rank%2==0).length;n&&(t.mult+=3*n,t.log("+"+3*n+" мульт","mult"))}},{id:"odd",name:"Нечёт",glyph:"☄",rarity:"common",cost:5,tint:"#d9c2ff",desc:"Каждая сыгранная нечётная карта (A, 3, 5, 7, 9) даёт +3 мульт.",tags:"нечётные",effect(t,e){const n=e.scored.filter(t=>14===t.rank||t.rank<=9&&t.rank%2==1).length;n&&(t.mult+=3*n,t.log("+"+3*n+" мульт","mult"))}},{id:"faces",name:"Безликий",glyph:"♛",rarity:"common",cost:5,tint:"#f0c987",desc:"Каждая сыгранная фигурная карта (J, Q, K) даёт +3 мульт.",tags:"картинки",effect(t,e){const n=e.scored.filter(t=>t.rank>=11&&t.rank<=13).length;n&&(t.mult+=3*n,t.log("+"+3*n+" мульт","mult"))}},{id:"twin",name:"Двойняшки",glyph:"₂",rarity:"common",cost:4,tint:"#8fe3b0",desc:"Каждая сыгранная двойка даёт +10 чипов и +1 мульт.",tags:"двойки",effect(t,e){const n=e.scored.filter(t=>2===t.rank).length;n&&(t.chips+=10*n,t.mult+=1*n,t.log("+"+10*n+" чипов, +"+n+" мульт","chip"))}},{id:"aces",name:"Козырный туз",glyph:"A",rarity:"uncommon",cost:6,tint:"#f9dd9c",desc:"Каждый сыгранный туз даёт +20 чипов и +2 мульт.",tags:"тузы",effect(t,e){const n=e.scored.filter(t=>14===t.rank).length;n&&(t.chips+=20*n,t.mult+=2*n,t.log("+"+20*n+" чипов, +"+2*n+" мульт","chip"))}},{id:"dancer",name:"Танец мастей",glyph:"✣",rarity:"uncommon",cost:7,tint:"#f0c987",desc:"×1.5 мульт, если комбинация содержит флеш (флеш, стрит-флеш, флеш-хаус, флеш-пятак).",tags:"флеш",effect(t,e){x.includes(e.type)&&(t.mult*=1.5,t.log("×1.5 мульт","xj"))}},{id:"avant",name:"Авангард",glyph:"◈",rarity:"uncommon",cost:7,tint:"#c8a6ff",desc:"+3 мульт за каждого джокера в наборе (считая себя).",tags:"синергия",effect(t){const e=z.jokers.length;t.mult+=3*e,t.log("+"+3*e+" мульт","mult")}},{id:"board",name:"Грифельная доска",glyph:"▦",rarity:"uncommon",cost:7,tint:"#a9d8ff",desc:"×2 мульт, если в руке осталась хотя бы одна карта и все они чёрной масти (♠ или ♣).",tags:"чёрные масти",effect(t,e){const n=e.held;n.length>0&&n.every(t=>"spades"===t.suit||"clubs"===t.suit)&&(t.mult*=2,t.log("×2 мульт","xj"))}},{id:"juggler",name:"Жонглёр",glyph:"⚜",rarity:"uncommon",cost:7,tint:"#8fe3b0",desc:"+1 карта в руке на время раунда.",tags:"размер руки",effect(){}},{id:"romantic",name:"Романтик",glyph:"♡",rarity:"uncommon",cost:6,tint:"#ff9c9c",desc:"×2 мульт, если после сыгранной руки в руке осталось не больше 2 карт.",tags:"малая рука",effect(t,e){e.held.length<=2&&(t.mult*=2,t.log("×2 мульт","xj"))}},{id:"bull",name:"Биржевой бык",glyph:"♉",rarity:"uncommon",cost:7,tint:"#9fe3a5",desc:"+1 мульт за каждые полные $2 в кошельке.",tags:"деньги",effect(t){const e=Math.floor(z.money/2);e>0&&(t.mult+=e,t.log("+"+e+" мульт","mult"))}},{id:"executioner",name:"Палач",glyph:"⚔",rarity:"uncommon",cost:7,tint:"#ff9c78",desc:"+10 мульт, если комбинация — каре или фулл-хаус.",tags:"сильные руки",effect(t,e){"four"!==e.type&&"full_house"!==e.type||(t.mult+=10,t.log("+10 мульт","mult"))}},{id:"banker",name:"Банкир",glyph:"$",rarity:"common",cost:5,tint:"#9fe3a5",desc:"+$3 в конце каждого выигранного раунда.",tags:"экономика",effect(){}},{id:"alchemist",name:"Алхимик",glyph:"⚗",rarity:"rare",cost:10,tint:"#f9dd9c",desc:"×1.5 мульт.",tags:"мультипликатор",effect(t){t.mult*=1.5,t.log("×1.5 мульт","xj")}},{id:"collector",name:"Коллекционер",glyph:"♜",rarity:"rare",cost:10,tint:"#f9dd9c",desc:"×1.5 мульт за каждого необычного джокера в наборе.",tags:"синергия",effect(t){const e=z.jokers.filter(t=>"uncommon"===H(t.jid).rarity).length;e>0&&(t.mult*=Math.pow(1.5,e),t.log("×"+Number(Math.pow(1.5,e).toFixed(2))+" мульт","xj"))}},{id:"sniper",name:"Снайпер",glyph:"⌖",rarity:"rare",cost:10,tint:"#ff9c78",desc:"×2 мульт, если сыграно не больше 3 карт.",tags:"малая рука",effect(t,e){e.playedCount<=3&&e.playedCount>0&&(t.mult*=2,t.log("×2 мульт","xj"))}}],T=Object.fromEntries(E.map(t=>[t.id,t]));function H(t){return T[t]||E[0]}const $=[{id:"hook",name:"Крюк",glyph:"⚓",desc:"Карты 2 и 3 в сыгранной руке не приносят чипов."},{id:"eye",name:"Лишний глаз",glyph:"◉",desc:"На этот блайнт даётся на один сброс меньше — 2 вместо 3."},{id:"psychic",name:"Телепат",glyph:"◬",desc:"Засчитывается только рука ровно из 5 карт. Меньше или больше — игра не примет ход."},{id:"mark",name:"Метка",glyph:"✦",desc:"Фигурные карты (J, Q, K) обесценены: не дают чипов, хотя и входят в комбинацию."},{id:"toad",name:"Жаба",glyph:"❒",desc:"Базовые чипы комбинации уменьшены вдвое."},{id:"ceiling",name:"Потолок",glyph:"⌃",desc:"За раз можно сыграть не больше 3 карт. Больше — игра не примет ход."},{id:"needle",name:"Иголка",glyph:"↟",desc:"На весь блайнт даётся только одна рука."},{id:"ash",name:"Пепел",glyph:"♨",desc:"Сыгранные карты не дают чипов. Работают только комбинация и джокеры."}],_=8,A=4,N=3,P=5,I=8,B=2;let z=null,D=!1,R="title",O=!1;const V="tuz-i-sudba-save-v1",q="tuz-i-sudba-best-v1";function J(){try{const t=JSON.parse(localStorage.getItem(q)||"null");return t&&"number"==typeof t.score?t:null}catch(t){return null}}function G(t,e){const n=J();if(!n||t>n.score)try{localStorage.setItem(q,JSON.stringify({score:t,hand:e||""}))}catch(t){}}function W(){if(z)try{localStorage.setItem(V,JSON.stringify({v:1,state:z}))}catch(t){}}function X(){try{const t=localStorage.getItem(V);if(!t)return null;const e=JSON.parse(t);return e&&1===e.v&&e.state&&Array.isArray(e.state.deck)?e.state:null}catch(t){return null}}function K(){try{localStorage.removeItem(V)}catch(t){}}function Q(){return z.nextId=(z.nextId||1)+1,z.nextId}function U(){const t=[];let e=0;for(const n of b)for(let s=2;s<=14;s++)t.push({id:"c"+ ++e,suit:n,rank:s,enh:null});return t}function F(t,e){const n=10*Math.round(100*Math.pow(1.85,t-1)/10);if(0===e)return{type:"small",target:Math.round(n),reward:3,boss:null,name:"Малый блайнт"};if(1===e)return{type:"big",target:Math.round(1.5*n),reward:4,boss:null,name:"Большой блайнт"};const s=$.filter(t=>t.id!==z.lastBoss),l=a(s);return z.lastBoss=l.id,{type:"boss",target:Math.round(2*n),reward:6,boss:l.id,name:"Босс: "+l.name}}function Y(t){return $.find(e=>e.id===t)||null}function Z(){const t=z?z.lastBoss:null,e={ante:1,roundIndex:0,money:4,deck:U(),nextId:1e3,jokers:[],levels:{},handSize:8,handsMax:4,discardsMax:3,roundScore:0,totalScore:0,bestHand:null,handsPlayed:0,blind:null,lastBoss:t,phase:"blind",selected:[],drawPile:[],discardPile:[],hand:[],handsLeft:0,discardsLeft:0,firstHandDone:!1,playedView:[],cashout:null,shop:null,lastRound:null};z=e,e.blind=F(1,0)}function tt(){const t=z&&z.blind?z.blind.boss:null;return{hook:"hook"===t,eye:"eye"===t,psychic:"psychic"===t,mark:"mark"===t,toad:"toad"===t,ceiling:"ceiling"===t,needle:"needle"===t,ash:"ash"===t}}function et(){let t=z.handsMax;return tt().needle&&(t=1),t}function nt(){let t=z.discardsMax;return tt().eye&&(t-=1),Math.max(0,t)}function st(){let t=z.handSize;for(const e of z.jokers)"juggler"===e.jid&&(t+=1);return t}function at(t){return l(z.levels[t]||1,1,8)}function lt(t){return"wild"===t.enh}function it(t){const e=tt();return!!e.ash||!(!e.hook||2!==t.rank&&3!==t.rank)||!!(e.mark&&t.rank>=11&&t.rank<=13)}function ot(t){if(it(t))return 0;let e=v[t.rank];return"bonus"===t.enh&&(e+=30),e}const ct={high_card:1,pair:2,two_pair:3,three:4,straight:5,flush:6,full_house:7,four:8,straight_flush:9,five:11,flush_house:12,flush_five:13};function rt(t){return ct[t]||0}function dt(t){const e=k[t],n=at(t);return{chips:e.chips+(n-1)*M,mult:e.mult+2*(n-1),lvl:n}}function ut(t){const e=t.filter(t=>!lt(t));if(0===e.length)return!0;const n=e[0].suit;return e.every(t=>t.suit===n)}function ht(t){const e=Array.from(new Set(t.map(t=>t.rank))).sort((t,e)=>t-e);return 5!==e.length?0:e[4]-e[0]===4?e[4]:2===e[0]&&3===e[1]&&4===e[2]&&5===e[3]&&14===e[4]?5:0}function pt(t){const e={};for(const n of t)e[n.rank]=(e[n.rank]||0)+1;const n=Object.values(e).sort((t,e)=>e-t),s=ut(t),a=ht(t),l=n=>{const s=[];for(const a of t)e[a.rank]===n&&s.push(a);return s.slice(0,n)};let i="high_card",o=[t.slice().sort((t,e)=>e.rank-t.rank)[0]];if(5===n[0])i=s?"flush_five":"five",o=t.slice();else if(4===n[0])i="four",o=l(4);else if(3===n[0]&&2===n[1])i=s?"flush_house":"full_house",o=t.slice();else if(a&&s)i="straight_flush",o=t.slice();else if(s)i="flush",o=t.slice();else if(a)i="straight",o=t.slice();else if(3===n[0])i="three",o=l(3);else if(2===n[0]&&2===n[1]){i="two_pair";const n=Object.keys(e).filter(t=>2===e[t]).map(Number).sort((t,e)=>e-t).slice(0,2);o=t.filter(t=>n.includes(t.rank))}else 2===n[0]&&(i="pair",o=l(2));return{type:i,cards:o}}function ft(t,e){const n=[],s=[];return function a(l){if(s.length!==e)for(let e=l;e<t.length;e++)s.push(t[e]),a(e+1),s.pop();else n.push(s.slice())}(0),n}function mt(t){if(!t||0===t.length)return null;if(t.length<5){const e={};for(const n of t)e[n.rank]=(e[n.rank]||0)+1;const n=Object.values(e).sort((t,e)=>e-t),s=n=>t.filter(t=>e[t.rank]===n).slice(0,n);return 4===n[0]?{type:"four",cards:t.slice()}:3===n[0]?{type:"three",cards:s(3)}:2===n[0]&&2===n[1]?{type:"two_pair",cards:t.slice()}:2===n[0]?{type:"pair",cards:s(2)}:{type:"high_card",cards:[t.slice().sort((t,e)=>e.rank-t.rank)[0]]}}let e=null;for(const n of ft(t,5)){const t=pt(n);(!e||rt(t.type)>rt(e.type))&&(e=t)}return e}function gt(){const t=st();let e=0;for(;z.hand.length<t&&e++<120;){if(!z.drawPile.length){if(!z.discardPile.length)break;z.drawPile=c(z.discardPile),z.discardPile=[]}z.hand.push(z.drawPile.pop())}bt()}function bt(){z.hand.sort((t,e)=>t.rank-e.rank||b.indexOf(t.suit)-b.indexOf(e.suit))}function yt(){ee(),z.phase="play",z.roundScore=0,z.handsPlayed=0,z.handsLeft=et(),z.discardsLeft=nt(),z.firstHandDone=!1,z.hand=[],z.selected=[],z.playedView=[],z.drawPile=c(z.deck.slice()),z.discardPile=[],gt(),Xt(),W(),m("shuffle")}async function vt(){if(!z||"play"!==z.phase||D)return;const t=z.hand.filter(t=>z.selected.includes(t.id));if(!t.length)return;if(t.length>5)return void Ht("За ход можно сыграть не больше 5 карт");const s=tt();if(s.ceiling&&t.length>3)return m("deny"),void Ht("Босс «Потолок»: не больше 3 карт за ход");if(s.psychic&&5!==t.length)return m("deny"),void Ht("Босс «Телепат»: нужна ровно рука из 5 карт");if(z.handsLeft<=0)return;D=!0,z.phase="scoring",Wt(),m("play");const a=mt(t),o=a.cards.slice().sort((t,e)=>t.rank-e.rank||b.indexOf(t.suit)-b.indexOf(e.suit)),c=new Set(a.cards.map(t=>t.id)),d=z.hand.filter(t=>!z.selected.includes(t.id));z.hand=d,z.selected=[],z.playedView=t.slice().sort((t,e)=>t.rank-e.rank||b.indexOf(t.suit)-b.indexOf(e.suit)),z.handsLeft-=1,z.handsPlayed+=1,z.firstHandDone=!0,Ot(),Vt(),e("#playzone .card").forEach(t=>{c.has(t.dataset.id)||t.classList.add("dim")}),Dt();const u=at(a.type),h=dt(a.type),p={chips:s.toad?Math.round(h.chips/2):h.chips,mult:h.mult,logs:[],log(t,e){this.logs.push({text:t,cls:e})}};Ct.ledger.classList.remove("idle"),Ct.ledChips.textContent=i(p.chips),Ct.ledMult.textContent=i(p.mult),Ct.handName.innerHTML="<b>"+k[a.type].name+"</b>"+(u>1?" · уровень "+u:"");const f=r?0:100,g={};e("#playzone .card").forEach(t=>{g[t.dataset.id]=t}),await n(f);for(const t of a.cards){const e=g[t.id],s=ot(t);if(s>0?(p.chips+=s,Ct.ledChips.textContent=i(p.chips),e&&(e.classList.add("scoring"),$t(e,"+"+s,"chip")),m("chip"),await n(.6*f)):e&&it(t)&&(e.classList.add("dim"),await n(.35*f)),!it(t)&&t.enh){const s=t.enh;"mult"===s?(p.mult+=4,Ct.ledMult.textContent=i(p.mult),e&&$t(e,"+4 мульт","mult"),m("mult"),await n(.7*f)):"glass"===s?(p.mult=kt(2*p.mult),Ct.ledMult.textContent=i(p.mult),e&&$t(e,"×2 мульт","x"),m("xj"),await n(.7*f)):"lucky"===s?(Math.random()<1/3&&(p.mult+=20,Ct.ledMult.textContent=i(p.mult),e&&$t(e,"+20 мульт","mult"),m("mult")),Math.random()<.2&&(z.money+=20,Dt(),e&&$t(e,"+$20","money"),m("coin")),await n(.7*f)):"gold"===s&&(z.money+=3,Dt(),e&&$t(e,"+$3","money"),m("coin"),await n(.7*f))}}const y=d.filter(t=>"steel"===t.enh).length;for(let t=0;t<y;t++)p.mult=kt(1.5*p.mult),Ct.ledMult.textContent=i(p.mult),m("xj"),await n(.8*f);const v={scored:a.cards,held:d,playedCount:t.length,type:a.type};for(const t of z.jokers){const e=H(t.jid),s={chips:p.chips,mult:p.mult};try{e.effect(p,v)}catch(t){}if(p.chips!==s.chips||Math.abs(p.mult-s.mult)>.001){Ct.ledChips.textContent=i(p.chips),Ct.ledMult.textContent=i(p.mult);const t=Ct.jokers.querySelector('[data-jid="'+e.id+'"]');t&&t.classList.add("fire"),m(p.mult/(s.mult||1)>=1.15?"xj":"mult"),await n(.85*f),t&&t.classList.remove("fire")}}const w=Math.max(0,Math.round(p.chips*p.mult));z.roundScore+=w;const x=!z.bestHand||w>z.bestHand.total;x&&(z.bestHand={type:a.type,total:w,name:k[a.type].name}),Ct.score.textContent=i(z.roundScore),Ct.fill.style.width=l(z.roundScore/z.blind.target*100,0,100)+"%",wt(w,x),m("score");const L=z.roundScore>=z.blind.target;L&&Ct.fill.parentElement.classList.add("flash"),await n(f*(L?2.6:1.9)),Ct.fill.parentElement.classList.remove("flash");const M=o.filter(t=>"glass"===t.enh&&!it(t)&&Math.random()<.25).map(t=>t.id);M.length&&(z.deck=z.deck.filter(t=>!M.includes(t.id)),z.discardPile=z.discardPile.filter(t=>!M.includes(t.id)),m("glass"),Ht("Стеклянная карта разбилась — она выбыла из колоды"),await n(1.2*f)),u<8&&(z.levels[a.type]=u+1,rt(a.type)>=2&&Ht("«"+k[a.type].name+"» — уровень "+(u+1),1500)),z.playedView=[],z.discardPile.push(...o.filter(t=>!M.includes(t.id))),z.hand=d,Vt(),gt(),Ot(),Dt(),Gt(),D=!1,z.phase="play",Wt(),W(),L?Mt():z.handsLeft<=0&&jt()}function kt(t){return Math.round(100*t)/100}function wt(t,e){const n=Ct.ledger.getBoundingClientRect(),s=Et.getBoundingClientRect(),a=document.createElement("div");a.className="float big",a.textContent="+"+i(t)+(e?" ✦":""),a.style.left=l(n.left+n.width/2-s.left,50,s.width-50)+"px",a.style.top=Math.max(10,n.top-s.top-30)+"px",Et.appendChild(a),setTimeout(()=>a.remove(),1100)}async function xt(){if(!z||"play"!==z.phase||D)return;const t=z.hand.filter(t=>z.selected.includes(t.id));if(!t.length||z.discardsLeft<=0)return;D=!0,m("discard");const s=new Set(z.selected);z.discardsLeft-=1,z.hand=z.hand.filter(t=>!s.has(t.id)),e("#hand .card").forEach(t=>{s.has(t.dataset.id)&&t.classList.add("gone")}),z.selected=[],Dt(),Wt(),await n(r?0:230),z.discardPile.push(...t),gt(),Ot(),Gt(),Wt(),D=!1,W()}function Lt(){const t=z.blind,e=1*Math.max(0,z.handsLeft),n=Math.min(5,Math.floor(z.money/5));let s=0;for(const t of z.jokers)"banker"===t.jid&&(s+=3);return{base:t.reward,handsBonus:e,interest:n,banker:s,hands:Math.max(0,z.handsLeft),total:t.reward+e+n+s}}function Mt(){z.phase="cashout",Wt(),m("win"),z.cashout=Lt(),W(),setTimeout(()=>{"cashout"===z.phase&&le()},r?60:420)}function jt(){z.phase="gameover",Wt(),G(z.totalScore+z.roundScore,z.bestHand?z.bestHand.name:""),m("lose"),K(),setTimeout(ie,r?60:380)}function St(){if(z.shop=null,z.cashout=null,z.playedView=[],z.hand=[],z.selected=[],"boss"===z.blind.type){if(z.ante+=1,z.roundIndex=0,z.ante>8)return void oe()}else z.roundIndex+=1;z.blind=F(z.ante,z.roundIndex),z.phase="blind",z.roundScore=0,z.handsLeft=et(),z.discardsLeft=nt(),W(),Dt(),ae()}const Ct={app:t("#app"),title:t("#scr-title"),game:t("#scr-game"),ledger:t("#ledger"),ledChips:t("#ledChips"),ledMult:t("#ledMult"),jokers:t("#jokers"),playzone:t("#playzone"),hand:t("#hand"),handWrap:t("#handWrap"),handName:t("#handName"),score:t("#hudScore"),fill:t("#hudFill"),scrim:t("#scrim"),overlay:t("#overlay"),toast:t("#toast"),btnPlay:t("#btnPlay"),btnDiscard:t("#btnDiscard")},Et=Ct.app;let Tt=null;function Ht(t,e){Ct.toast.textContent=t,Ct.toast.classList.add("on"),clearTimeout(Tt),Tt=setTimeout(()=>Ct.toast.classList.remove("on"),e||1700)}function $t(t,e,n){if(!t)return;const s=t.getBoundingClientRect(),a=Et.getBoundingClientRect(),i=document.createElement("div");i.className="float "+(n||""),i.textContent=e,i.style.left=l(s.left+s.width/2-a.left,34,a.width-34)+"px",i.style.top=Math.round(s.top-a.top)-4+"px",Et.appendChild(i),setTimeout(()=>i.remove(),1e3)}function _t(){const t=Et.clientWidth||window.innerWidth,e=z&&z.hand?z.hand.length:0;let n=Math.floor((t-28)/(1+.68*Math.max(0,e-1)));n=l(n,40,64),document.documentElement.style.setProperty("--cw",n+"px");const s=l(Math.floor((t-40)/5.5),38,Math.min(n,62));document.documentElement.style.setProperty("--pw",s+"px"),Ct.handWrap&&(Ct.handWrap.style.minHeight=Math.round(1.42*n+22)+"px")}const At=new Map;function Nt(t,e){const n=e||16,s=t+"|"+n;if(At.has(s))return At.get(s);const a=document.createElement("canvas");a.width=n,a.height=n;const l=a.getContext("2d",{willReadFrequently:!0});l.clearRect(0,0,n,n),l.fillStyle="#000",l.textAlign="center",l.textBaseline="middle",l.font="700 "+Math.round(.92*n)+'px "Segoe UI Symbol","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif',l.fillText(t,n/2,n/2+.03*n);const i=l.getImageData(0,0,n,n),o=i.data;for(let t=0;t<o.length;t+=4){const e=o[t+3]>110;o[t]=0,o[t+1]=0,o[t+2]=0,o[t+3]=e?255:0}l.putImageData(i,0,0);const c=a.toDataURL("image/png");return At.set(s,c),c}function Pt(t){return"--pm:url("+Nt(t,16)+")"}function It(t,e,n){return'<span class="px '+(e||"")+'" style="'+(n?"color:"+n+";":"")+Pt(t)+'"></span>'}function Bt(){e("[data-spr]").forEach(t=>{t.style.setProperty("--pm","url("+Nt(t.dataset.spr,16)+")")})}function zt(t,e){const n=e||{},s=document.createElement("button");s.type="button",s.className="card"+(g[t.suit].red?" red":""),s.dataset.id=t.id;const a=y[t.rank],l=g[t.suit].s,i=it(t);if(i&&s.classList.add("blocked"),s.innerHTML='<span class="corner tl"><span class="rk">'+a+'</span><span class="su">'+l+"</span></span>"+'<span class="pip">'+l+"</span>"+'<span class="val">'+(i?"0":ot(t))+"</span>",t.enh){const e=document.createElement("span");e.className="enh",e.dataset.e=t.enh,e.textContent=C[t.enh].tag,s.appendChild(e),s.title=C[t.enh].name+" — "+C[t.enh].desc}return s.setAttribute("aria-label",a+" "+g[t.suit].name+(t.enh?", "+C[t.enh].name:"")+(i?", обесценена":"")),n.onClick&&s.addEventListener("click",e=>{e.preventDefault(),n.onClick(t)}),n.disabled&&(s.disabled=!0,s.style.pointerEvents="none"),s}function Dt(){const n=z.blind;t("#hudAnte").textContent=z.ante,t("#hudBlind").textContent="boss"===n.type?"Босс · "+(Y(n.boss)?Y(n.boss).name:""):"small"===n.type?"Малый блайнт":"Большой блайнт",t("#hudMoney").textContent="$"+z.money,Ct.score.textContent=i(z.roundScore),t("#hudTarget").textContent=i(n.target),Ct.fill.style.width=l(z.roundScore/n.target*100,0,100)+"%",t("#hudHands").innerHTML="руки <b>"+Math.max(0,z.handsLeft)+"</b>",t("#hudDiscards").innerHTML="сброс <b>"+Math.max(0,z.discardsLeft)+"</b>",t("#hudHands").classList.toggle("low",z.handsLeft<=1),t("#hudDiscards").classList.toggle("low",z.discardsLeft<=0),e("#hudAware i").forEach((t,e)=>t.classList.toggle("on",e<=z.roundIndex)),t("#discLeft").textContent=Math.max(0,z.discardsLeft),t("#playLeft").textContent=Math.max(0,z.handsLeft)}function Rt(){Ct.jokers.innerHTML="",z.jokers.forEach((t,e)=>{const n=H(t.jid),s=document.createElement("button");s.type="button",s.className="joker",s.dataset.r=n.rarity,s.dataset.jid=n.id,s.innerHTML='<span class="gl" style="color:'+n.tint+'">'+n.glyph+"</span>"+'<span class="nm">'+o(n.name)+"</span>"+((t.count||1)>1?'<span class="stack">×'+t.count+"</span>":""),s.addEventListener("click",()=>se(e)),Ct.jokers.appendChild(s)});for(let t=0;t<Math.max(0,5-z.jokers.length);t++){const t=document.createElement("div");t.className="jslot",t.textContent="✧",Ct.jokers.appendChild(t)}}function Ot(){Ct.hand.innerHTML="";const t=new Set(z.selected);z.hand.forEach((e,n)=>{const s=zt(e,{onClick:()=>Kt(e.id)});t.has(e.id)&&s.classList.add("sel"),s.style.zIndex=String(t.has(e.id)?60+n:10+n),s.setAttribute("aria-pressed",t.has(e.id)?"true":"false"),Ct.hand.appendChild(s)})}function Vt(){Ct.playzone.innerHTML="";for(const t of z.playedView){const e=zt(t,{disabled:!0});Ct.playzone.appendChild(e)}}function qt(){return mt(z.hand.filter(t=>z.selected.includes(t.id)))}function Jt(t){if(!t.length)return null;const e=mt(t),n=tt(),s=dt(e.type);let a=n.toad?Math.round(s.chips/2):s.chips,l=s.mult;for(const t of e.cards)it(t)||(a+=v[t.rank]+("bonus"===t.enh?30:0),"mult"===t.enh&&(l+=4),"glass"===t.enh&&(l*=2));const i=z.hand.filter(e=>!t.some(t=>t.id===e.id));for(const t of i)"steel"===t.enh&&(l*=1.5);const o={chips:a,mult:l,log(){}},c={scored:e.cards,held:i,playedCount:t.length,type:e.type};for(const t of z.jokers)try{H(t.jid).effect(o,c)}catch(t){}return{chips:Math.round(o.chips),mult:o.mult,total:Math.round(o.chips*o.mult),type:e.type}}function Gt(){const t=qt();if(!t)return Ct.ledger.classList.add("idle"),Ct.ledChips.textContent="0",Ct.ledMult.textContent="0",void(Ct.handName.innerHTML="выберите карты");Ct.ledger.classList.remove("idle");const e=at(t.type),n=dt(t.type);D||(Ct.ledChips.textContent=i(tt().toad?Math.round(n.chips/2):n.chips),Ct.ledMult.textContent=i(n.mult)),Ct.ledger.classList.toggle("hot",rt(t.type)>=7);let s="";const a=tt();a.psychic&&5!==z.selected.length&&(s=' · <b style="color:#f08a6f">нужно ровно 5</b>'),a.ceiling&&z.selected.length>3&&(s=' · <b style="color:#f08a6f">максимум 3</b>');let l="";if(!s){const t=Jt(z.hand.filter(t=>z.selected.includes(t.id)));t&&t.total>0&&(l=" · ≈ <b>"+i(t.total)+"</b>")}Ct.handName.innerHTML="<b>"+k[t.type].name+"</b>"+(e>1?" · уровень "+e:"")+s+l}function Wt(){const t=z.selected.length,e="play"===z.phase&&!D;Ct.btnPlay.disabled=!(e&&t>0&&z.handsLeft>0),Ct.btnDiscard.disabled=!(e&&t>0&&z.discardsLeft>0)}function Xt(){z&&(Dt(),Rt(),Ot(),Vt(),Gt(),Wt(),_t())}function Kt(t){if(!z||"play"!==z.phase||D)return;const n=z.selected.indexOf(t);if(n>=0)z.selected.splice(n,1),m("untick");else{if(z.selected.length>=5)return m("deny"),void Ht("За ход можно сыграть не больше 5 карт");if(tt().ceiling&&z.selected.length>=3)return m("deny"),void Ht("Босс «Потолок»: не больше 3 карт");z.selected.push(t),m("tick")}const s='#hand .card[data-id="'+t+'"]',a=Ct.hand.querySelector(s);a&&a.classList.toggle("sel",z.selected.includes(t)),e("#hand .card").forEach((t,e)=>{t.style.zIndex=String(z.selected.includes(t.dataset.id)?60+e:10+e)}),Gt(),Wt()}function Qt(t){R=t,Ct.title.classList.toggle("active","title"===t),Ct.game.classList.toggle("active","game"===t)}function Ut(){const e=J();t("#bestLine").textContent=e?"лучший счёт: "+i(e.score)+(e.hand?" · "+e.hand:""):"";const n=t("#btnContinue"),s=X();n.hidden=!s,s&&(s.blind,n.textContent="Продолжить · анте "+(s.ante||1))}function Ft(){ee(),K(),Z(),z.totalScore=0,Qt("game"),Xt(),W(),ae()}function Yt(){const t=X();if(t)return z=t,D=!1,z.playedView=[],Array.isArray(z.hand)||(z.hand=[]),Array.isArray(z.selected)||(z.selected=[]),Array.isArray(z.jokers)||(z.jokers=[]),z.levels||(z.levels={}),Array.isArray(z.deck)&&z.deck.length||(z.deck=U()),Qt("game"),"cashout"===z.phase?(Xt(),void le()):"shop"===z.phase?(Xt(),void fe()):"play"===z.phase?(z.hand.length||(z.drawPile=z.drawPile||[],gt()),Xt(),void W()):void("gameover"!==z.phase&&"victory"!==z.phase?("scoring"===z.phase&&(z.phase="blind",z.hand=[],z.playedView=[]),Xt(),ae()):Xt());Ut()}function Zt(){Qt("title"),Ut()}function te(e,n){Ct.overlay.innerHTML='<div class="panel '+(n||"")+'">'+e+"</div>",Ct.overlay.classList.add("on"),Ct.scrim.classList.add("on"),O=!0;const s=t("#closeX");s&&s.addEventListener("click",ee)}function ee(){Ct.overlay.classList.remove("on"),Ct.scrim.classList.remove("on"),Ct.overlay.innerHTML="",O=!1}function ne(t){return Math.round(1.5*z.jokers.length+("rare"===t.rarity?2:0))}function se(e){const n=z.jokers[e];if(!n)return;const s=H(n.jid),a="play"===z.phase||"shop"===z.phase||"blind"===z.phase||"cashout"===z.phase,l=ne(s);te('<div class="gl-big" style="color:'+s.tint+'">'+s.glyph+'</div><h2 style="font-size:25px">'+o(s.name)+'</h2><p class="sub">'+S[s.rarity].label+" джокер"+((n.count||1)>1?" · экземпляров: "+n.count:"")+"</p><p>"+o(s.desc)+'</p><div class="actions">'+(a?'<button class="btn btn-line" id="btnSellJoker">Продать за $'+l+"</button>":"")+'<button class="btn btn-ghost" id="closeX">Закрыть</button></div>',"dark");const i=t("#btnSellJoker");i&&i.addEventListener("click",()=>{"blind"!==z.phase&&"cashout"!==z.phase&&(z.jokers=z.jokers.filter((t,n)=>n!==e),z.money+=l,m("coin"),Ht("«"+s.name+"» продан за $"+l),ee(),Dt(),Rt(),_t(),Gt(),W(),"shop"===z.phase&&fe())})}function ae(){const e=z.blind,n=Y(e.boss),s=et(),a=nt();z.handsLeft=s,z.discardsLeft=a,Dt();const l=n?"Босс: "+n.name:"small"===e.type?"Малый блайнт":"Большой блайнт",c=n?"анте "+z.ante+" · третий блайнт":"анте "+z.ante+" · блайнт "+(z.roundIndex+1)+" из 3";te('<div class="blind-mark"'+(n?' style="color:#e0654a"':"")+">"+(n?n.glyph:"small"===e.type?"◆":"◈")+"</div><h2>"+o(l)+'</h2><p class="sub">'+c+'</p><div class="target-big"><b>'+i(e.target)+"</b><span>нужно набрать</span></div>"+(n?'<div class="curse"><div class="t">особое правило</div><p>'+o(n.desc)+"</p></div>":"")+'<div class="rule"></div><div class="stat-row"><span class="k">рук на раунд</span><span class="v">'+s+'</span></div><div class="stat-row"><span class="k">сбросов</span><span class="v">'+a+'</span></div><div class="stat-row"><span class="k">награда</span><span class="v money">$'+e.reward+"</span></div>"+(n?"":'<p style="margin-top:12px;font-size:12.5px">Наберите сумму руками по 1–5 карт. Каждая неиспользованная рука добавит доллар к награде.</p>')+'<div class="actions"><button class="btn btn-brass" id="btnStartBlind">Начать раунд</button></div>',"dark"),t("#btnStartBlind").addEventListener("click",yt)}function le(){const e=z.cashout||Lt();z.cashout=e,te('<h2>Раунд взят</h2><p class="sub">анте '+z.ante+" · счёт "+i(z.roundScore)+'</p><div class="stat-row"><span class="k">награда за блайнт</span><span class="v money">$'+e.base+'</span></div><div class="stat-row"><span class="k">неиспользованных рук: '+e.hands+'</span><span class="v money">$'+e.handsBonus+'</span></div><div class="stat-row"><span class="k">проценты с капитала</span><span class="v money">$'+e.interest+"</span></div>"+(e.banker?'<div class="stat-row"><span class="k">Банкир</span><span class="v money">$'+e.banker+"</span></div>":"")+'<div class="rule"></div><div class="stat-row"><span class="k">итого в кошелёк</span><span class="v money">$'+e.total+'</span></div><div class="stat-row"><span class="k">всего набрано</span><span class="v">'+i(z.totalScore+z.roundScore)+'</span></div><div class="actions"><button class="btn btn-brass" id="btnTake">Забрать $'+e.total+"</button></div>",""),t("#btnTake").addEventListener("click",()=>{z.money+=e.total,z.totalScore+=z.roundScore,z.cashout=null,m("coin"),ee(),Dt(),W(),fe()})}function ie(){const e=J(),n=z.totalScore+z.roundScore;te('<h2>Судьба взяла своё</h2><p class="sub">'+(z.blind&&"boss"===z.blind.type?"босс не перебит":"блайнт не перебит")+'</p><p>Цель не набрана. Джокеры важнее, чем кажется: следующий раз начните с них.</p><div class="rule"></div><div class="stat-row"><span class="k">анте</span><span class="v">'+z.ante+' из 8</span></div><div class="stat-row"><span class="k">счёт раунда</span><span class="v">'+i(z.roundScore)+" / "+i(z.blind.target)+'</span></div><div class="stat-row"><span class="k">всего набрано</span><span class="v">'+i(n)+"</span></div>"+(z.bestHand?'<div class="stat-row"><span class="k">лучшая рука</span><span class="v">'+o(z.bestHand.name)+" · "+i(z.bestHand.total)+"</span></div>":"")+(e?'<div class="stat-row"><span class="k">лучший результат</span><span class="v">'+i(e.score)+"</span></div>":"")+'<div class="actions"><button class="btn btn-brass" id="btnNewGame3">Новая партия</button><button class="btn btn-ghost" id="btnToTitle2">В титул</button></div>',"dark"),t("#btnNewGame3").addEventListener("click",()=>{ee(),Ft()}),t("#btnToTitle2").addEventListener("click",()=>{ee(),z=null,Zt()})}function oe(){z.phase="victory",G(z.totalScore+z.roundScore,z.bestHand?z.bestHand.name:""),K(),m("win"),te('<div class="blind-mark" style="color:#f9dd9c">✦</div><h2>Судьба сдалась</h2><p class="sub">восьмой анте пройден</p><p>Вы перебили всех боссов и вышли из салона с репутацией человека, который обыграл саму судьбу.</p><div class="rule"></div><div class="stat-row"><span class="k">сыграно рук</span><span class="v">'+z.handsPlayed+'</span></div><div class="stat-row"><span class="k">всего набрано</span><span class="v">'+i(z.totalScore+z.roundScore)+"</span></div>"+(z.bestHand?'<div class="stat-row"><span class="k">лучшая рука</span><span class="v">'+o(z.bestHand.name)+" · "+i(z.bestHand.total)+"</span></div>":"")+'<div class="actions"><button class="btn btn-brass" id="btnNewGame2">Новая партия</button><button class="btn btn-ghost" id="btnToTitle">В титул</button></div>',"dark"),t("#btnNewGame2").addEventListener("click",()=>{ee(),Ft()}),t("#btnToTitle").addEventListener("click",()=>{ee(),z=null,Zt()})}function ce(){te('<h2>Как играть</h2><p class="sub">коротко и без воды</p><ul class="rules-list"><li><b>1</b><span>Каждый раунд — блайнт с целью по очкам. Число рук и сбросов ограничено.</span></li><li><b>2</b><span>Выберите от 1 до 5 карт и жмите «Играть». Они складываются в покерную комбинацию: она даёт базовые чипы и мульт.</span></li><li><b>3</b><span>Номиналы сыгранных карт добавляются к чипам (J, Q, K — 10, туз — 11), затем срабатывают джокеры. Итог: чипы × мульт.</span></li><li><b>4</b><span>Сброс меняет ненужные карты, не тратя руки. Но сбросы тоже не бесконечны.</span></li><li><b>5</b><span>Каждая сыгранная комбинация растёт в уровне: в следующий раз она даст больше очков.</span></li><li><b>6</b><span>В лавке покупайте джокеров — постоянные бонусы на всю партию. Деньги в кошельке приносят проценты.</span></li><li><b>7</b><span>Третий блайнт в каждом анте — босс с особым правилом. Прочитайте его до старта. Пройдите 8 анте, чтобы победить.</span></li></ul><div class="actions"><button class="btn btn-brass" id="closeX">Понятно</button></div>',"")}function re(){te('<h2>Комбинации</h2><p class="sub">базовые значения, они растут с уровнем</p><table class="hand-table"><thead><tr><th>комбинация</th><th style="text-align:right">чипы × мульт</th></tr></thead><tbody>'+w.map(t=>{const e=k[t],n=z?at(t):1,s=e.chips+(n-1)*M,a=e.mult+2*(n-1);return"<tr"+(n>1?' class="hl"':"")+"><td>"+e.name+(n>1?" · ур. "+n:"")+'</td><td class="num">'+s+" × "+a+"</td></tr>"}).join("")+'</tbody></table><div class="actions"><button class="btn btn-brass" id="closeX">Закрыть</button></div>',"")}function de(){z&&(te('<h2>Пауза</h2><p class="sub">партия сохраняется автоматически</p><div class="stat-row"><span class="k">анте</span><span class="v">'+z.ante+' из 8</span></div><div class="stat-row"><span class="k">кошелёк</span><span class="v money">$'+z.money+'</span></div><div class="stat-row"><span class="k">всего набрано</span><span class="v">'+i(z.totalScore+z.roundScore)+'</span></div><div class="actions"><button class="btn btn-brass" id="closeX">Продолжить</button><div class="row"><button class="btn btn-line" id="btnRules2">Правила</button><button class="btn btn-line" id="btnHands2">Комбинации</button></div><button class="btn btn-ghost" id="btnAbandon">Покинуть партию</button></div>',"dark"),t("#btnRules2").addEventListener("click",ce),t("#btnHands2").addEventListener("click",re),t("#btnAbandon").addEventListener("click",()=>{K(),ee(),z=null,Zt()}))}const ue=[{id:"hand",name:"Песочные часы",glyph:"⧗",desc:"+1 рука в каждом раунде до конца партии.",cost:8,apply:()=>(z.handsMax+=1,"Теперь у вас "+z.handsMax+" руки в раунде")},{id:"discard",name:"Дырявый карман",glyph:"◌",desc:"+1 сброс в каждом раунде до конца партии.",cost:6,apply:()=>(z.discardsMax+=1,"Теперь у вас "+z.discardsMax+" сброса в раунде")},{id:"lesson",name:"Урок гадания",glyph:"✎",desc:"Повышает уровень случайной сильной комбинации.",cost:5,apply(){const t=["pair","two_pair","three","straight","flush","full_house","four"].filter(t=>at(t)<8);if(!t.length)return z.money+=5,"Повышать нечего — вернули $5";const e=a(t);return z.levels[e]=at(e)+1,"«"+k[e].name+"» теперь уровня "+z.levels[e]}},{id:"polish",name:"Полировка",glyph:"✧",desc:"Закаляет случайную карту колоды: +30 чипов.",cost:4,apply(){const t=z.deck.filter(t=>!t.enh);if(!t.length)return z.money+=4,"Нечего полировать — вернули $4";const e=a(t);return e.enh="bonus","Закалена карта "+y[e.rank]+g[e.suit].s}},{id:"wax",name:"Восковая печать",glyph:"❖",desc:"Даёт случайной карте колоды +4 мульт.",cost:5,apply(){const t=z.deck.filter(t=>!t.enh);if(!t.length)return z.money+=5,"Нет свободных карт — вернули $5";const e=a(t);return e.enh="mult","Усилена карта "+y[e.rank]+g[e.suit].s}},{id:"glass",name:"Стеклянная масса",glyph:"◈",desc:"Случайная карта колоды становится стеклянной: ×2 мульт, но может разбиться.",cost:6,apply(){const t=z.deck.filter(t=>!t.enh);if(!t.length)return z.money+=6,"Нет свободных карт — вернули $6";const e=a(t);return e.enh="glass","Стеклянной стала карта "+y[e.rank]+g[e.suit].s}},{id:"steel",name:"Стальной лист",glyph:"▣",desc:"Случайная карта колоды становится стальной: ×1.5 мульт, пока лежит в руке.",cost:5,apply(){const t=z.deck.filter(t=>!t.enh);if(!t.length)return z.money+=5,"Нет свободных карт — вернули $5";const e=a(t);return e.enh="steel","Стальной стала карта "+y[e.rank]+g[e.suit].s}},{id:"gold",name:"Золотая фольга",glyph:"✦",desc:"Случайная карта колоды становится золотой: +$3, когда участвует в подсчёте.",cost:5,apply(){const t=z.deck.filter(t=>!t.enh);if(!t.length)return z.money+=5,"Нет свободных карт — вернули $5";const e=a(t);return e.enh="gold","Золотой стала карта "+y[e.rank]+g[e.suit].s}},{id:"lucky",name:"Талисман удачи",glyph:"✿",desc:"Случайная карта колоды становится счастливой: шанс на +20 мульт и +$20.",cost:5,apply(){const t=z.deck.filter(t=>!t.enh);if(!t.length)return z.money+=5,"Нет свободных карт — вернули $5";const e=a(t);return e.enh="lucky","Счастливой стала карта "+y[e.rank]+g[e.suit].s}},{id:"wild",name:"Дикая краска",glyph:"✺",desc:"Случайная карта колоды становится дикой: считается любой мастью для флеша.",cost:4,apply(){const t=z.deck.filter(t=>!t.enh);if(!t.length)return z.money+=4,"Нет свободных карт — вернули $4";const e=a(t);return e.enh="wild","Дикой стала карта "+y[e.rank]+g[e.suit].s}}];function he(t){const e="rare"===t.rarity?3:"uncommon"===t.rarity?2:1;return t.cost+s(e+1)}function pe(t){const e=new Set(z.jokers.map(t=>t.jid)),n=[];let s=0;for(let l=0;l<t;l++){if(Math.random()<.18&&s>0){const t=a(ue);n.push({kind:"boost",id:t.id,price:t.cost,sold:!1});continue}s++;const t=Math.random(),l=t>.94?"rare":t>.72?"uncommon":"common";let i=E.filter(t=>t.rarity===l&&!e.has(t.id));i.length||(i=E.filter(t=>!e.has(t.id))),i.length||(i=E);const o=a(i);e.add(o.id),n.push({kind:"joker",id:o.id,price:he(o),sold:!1})}return n}function fe(){z.phase="shop",z.shop||(z.shop={items:pe(3),rerolls:0,rerollCost:2}),W();const n=z.shop.items.map((t,e)=>{const n="joker"===t.kind,s=n?H(t.id):ue.find(e=>e.id===t.id),a=n&&z.jokers.length>=5,l=!t.sold&&!a&&z.money>=t.price,i=t.sold?"куплено":a?"нет места":"$"+t.price;return'<div class="shop-item'+(t.sold?" sold":"")+'"><div class="ico" data-r="'+(n?s.rarity:"common")+'" style="color:'+(n?s.tint:"#c9b8da")+'">'+s.glyph+'</div><div class="body"><div class="nm">'+o(s.name)+(n?' <span style="font-size:10px;letter-spacing:.1em;color:#8b78a2;text-transform:uppercase">'+S[s.rarity].label+"</span>":"")+'</div><div class="ds">'+o(s.desc)+'</div></div><button class="buy" data-buy="'+e+'" '+(l?"":"disabled")+">"+i+"</button></div>"}).join(""),s=z.jokers.length?z.jokers.map(t=>H(t.jid).glyph).join(" "):"пусто";te('<h2>Лавка гадалки</h2><p class="sub">кошелёк $'+z.money+" · джокеры "+z.jokers.length+'/5</p><div class="shop-items">'+n+'</div><button class="btn btn-line reroll" id="btnReroll" '+(z.money>=z.shop.rerollCost?"":"disabled")+">Обновить товар · $"+z.shop.rerollCost+'</button><div class="shop-foot"><button class="btn btn-brass" id="btnNextBlind">Дальше</button></div><p class="shop-note">набор: '+s+"</p>","dark"),e("#overlay [data-buy]").forEach(t=>t.addEventListener("click",()=>me(parseInt(t.dataset.buy,10))));const a=t("#btnReroll");a&&a.addEventListener("click",()=>{z.money<z.shop.rerollCost||(z.money-=z.shop.rerollCost,z.shop.rerolls+=1,z.shop.rerollCost=2+z.shop.rerolls,z.shop.items=pe(3),m("shuffle"),Dt(),W(),fe())}),t("#btnNextBlind").addEventListener("click",()=>{ee(),St()})}function me(t){const e=z.shop&&z.shop.items[t];if(!(!e||e.sold||z.money<e.price)){if("joker"===e.kind){if(z.jokers.length>=5)return void Ht("Все места под джокеров заняты");z.money-=e.price,z.jokers.push({jid:e.id,count:1}),e.sold=!0,m("buy"),Dt(),Ht("«"+H(e.id).name+"» в наборе")}else{const t=ue.find(t=>t.id===e.id);z.money-=e.price;const n=t.apply();e.sold=!0,m("buy"),n&&Ht(n,2100)}W(),Dt(),Rt(),_t(),fe()}}Ct.btnPlay.addEventListener("click",()=>vt()),Ct.btnDiscard.addEventListener("click",()=>xt()),t("#btnNew").addEventListener("click",()=>{z&&"game"===R&&"gameover"!==z.phase&&"victory"!==z.phase&&!window.confirm("Начать новую партию? Текущая будет потеряна.")||Ft()}),t("#btnContinue").addEventListener("click",Yt),t("#btnRules").addEventListener("click",ce),t("#btnHands").addEventListener("click",re),t("#btnMenu").addEventListener("click",de),t("#btnSound").addEventListener("click",()=>{d=!d,t("#btnSound").textContent=d?"♪":"♪̸",t("#btnSound").style.opacity=d?"1":".45";try{localStorage.setItem("tuz-i-sudba-sound",d?"1":"0")}catch(t){}d&&(h(),m("tick"))}),Ct.scrim.addEventListener("click",()=>{O&&(t("#btnStartBlind")||t("#btnTake")||t("#btnNextBlind")||t("#btnNewGame2")||t("#btnNewGame3")||ee())}),Ct.overlay.addEventListener("click",e=>{e.target===Ct.overlay&&(t("#btnStartBlind")||t("#btnTake")||t("#btnNextBlind")||t("#btnNewGame2")||t("#btnNewGame3")||ee())}),document.addEventListener("keydown",t=>{"game"===R&&z&&!O&&("Enter"===t.key?(t.preventDefault(),Ct.btnPlay.disabled||vt()):" "!==t.key&&"Backspace"!==t.key||(t.preventDefault(),Ct.btnDiscard.disabled||xt()))}),window.addEventListener("resize",()=>{z&&_t()}),window.addEventListener("orientationchange",()=>setTimeout(()=>{z&&_t()},180)),document.addEventListener("visibilitychange",()=>{document.hidden&&W()}),window.addEventListener("beforeunload",()=>W()),document.addEventListener("touchmove",t=>{t.target.closest&&t.target.closest("#app")&&!t.target.closest(".panel")&&t.preventDefault()},{passive:!1}),function(){try{"0"===localStorage.getItem("tuz-i-sudba-sound")&&(d=!1,t("#btnSound").textContent="♪̸",t("#btnSound").style.opacity=".45")}catch(t){}Bt(),Ut(),Qt("title");const e=()=>{h(),document.removeEventListener("pointerdown",e)};document.addEventListener("pointerdown",e)}();
+"use strict";const t=(t,e=document)=>e.querySelector(t),e=(t,e=document)=>Array.from(e.querySelectorAll(t)),n=t=>new Promise(e=>setTimeout(e,t)),s=t=>Math.floor(Math.random()*t),a=t=>t[s(t.length)],l=(t,e,n)=>Math.max(e,Math.min(n,t)),i=t=>Math.round(t).toLocaleString("ru-RU"),o=t=>String(t).replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[t]));function c(t){const e=t.slice();for(let t=e.length-1;t>0;t--){const n=s(t+1);[e[t],e[n]]=[e[n],e[t]]}return e}const r=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;let d=!0,u=null;function h(){if(!p())return null;try{if(!u){const t=window.AudioContext||window.webkitAudioContext;if(!t)return null;u=new t}return"suspended"===u.state&&u.resume(),u}catch(t){return null}}function p(){return d&&!r}function f(t,e,n,s,a,l){const i=h();if(i)try{const o=i.currentTime+(a||0),c=i.createOscillator(),r=i.createGain();c.type=n||"sine",c.frequency.setValueAtTime(t,o),l&&c.frequency.exponentialRampToValueAtTime(l,o+e),r.gain.setValueAtTime(1e-4,o),r.gain.exponentialRampToValueAtTime(s||.05,o+.012),r.gain.exponentialRampToValueAtTime(1e-4,o+e),c.connect(r),r.connect(i.destination),c.start(o),c.stop(o+e+.03)}catch(t){}}function m(t){if(p())switch(t){case"tick":f(660,.05,"triangle",.035);break;case"untick":f(440,.05,"triangle",.03);break;case"deny":f(170,.14,"sawtooth",.035,0,110);break;case"play":f(392,.09,"triangle",.05),f(523,.1,"triangle",.045,.07);break;case"discard":f(300,.08,"triangle",.04,0,180);break;case"chip":f(880,.045,"square",.022);break;case"mult":f(587,.07,"sawtooth",.03);break;case"xj":f(740,.11,"triangle",.05,0,1110);break;case"score":f(523,.12,"triangle",.055),f(659,.12,"triangle",.055,.09),f(784,.2,"triangle",.06,.18);break;case"win":f(523,.12,"triangle",.055),f(659,.12,"triangle",.055,.11),f(784,.12,"triangle",.055,.22),f(1046,.32,"triangle",.06,.33);break;case"lose":f(330,.2,"sawtooth",.04,0,220),f(196,.4,"sawtooth",.04,.18,130);break;case"buy":f(880,.07,"triangle",.045),f(1175,.12,"triangle",.045,.06);break;case"coin":f(1319,.06,"triangle",.04),f(1760,.1,"triangle",.035,.05);break;case"shuffle":for(let t=0;t<4;t++)f(240+60*t,.04,"triangle",.03,.045*t);break;case"glass":f(1400,.06,"square",.025),f(1900,.09,"square",.02,.05),f(900,.12,"square",.02,.12)}}const g={spades:{s:"🍃",red:!1,name:"Листья"},hearts:{s:"🌸",red:!0,name:"Цветы"},clubs:{s:"🌶️",red:!1,name:"Пряности"},diamonds:{s:"🍒",red:!0,name:"Ягоды"}},b=["spades","hearts","clubs","diamonds"],y={2:"2",3:"3",4:"4",5:"5",6:"6",7:"7",8:"8",9:"9",10:"10",11:"J",12:"Q",13:"K",14:"A"},v={2:2,3:3,4:4,5:5,6:6,7:7,8:8,9:9,10:10,11:10,12:10,13:10,14:11},k={high_card:{name:"Соло",how:"1 карта",chips:5,mult:1},pair:{name:"Дуэт",how:"2 карты одного ранга",chips:10,mult:2},two_pair:{name:"Двойной дуэт",how:"2 пары разных рангов",chips:20,mult:2},three:{name:"Трио",how:"3 карты одного ранга",chips:30,mult:3},straight:{name:"Каскад",how:"5 карт по порядку",chips:30,mult:4},flush:{name:"Букет",how:"5 карт одной группы",chips:35,mult:4},full_house:{name:"Полный чайник",how:"3 одного ранга + 2 другого",chips:40,mult:4},four:{name:"Квартет",how:"4 карты одного ранга",chips:60,mult:7},straight_flush:{name:"Идеальный купаж",how:"5 по порядку одной группы",chips:100,mult:8},five:{name:"Пять нот",how:"5 карт одного ранга",chips:120,mult:12},flush_house:{name:"Царский купаж",how:"3 + 2 одной группы",chips:140,mult:14},flush_five:{name:"Легендарный купаж",how:"5 одного ранга и одной группы",chips:160,mult:16}},w=["high_card","pair","two_pair","three","straight","flush","full_house","four","straight_flush","five","flush_house","flush_five"],x=["flush","straight_flush","flush_five","flush_house"],L=8,M=15,j=2,S={common:{label:"обычный",weight:.68},uncommon:{label:"необычный",weight:.25},rare:{label:"редкий",weight:.07}},C={bonus:{name:"Сахарная",tag:"+30",desc:"+30 капель, когда карта участвует в заварке."},mult:{name:"Медовая",tag:"+4",desc:"+4 крепости, когда карта участвует в заварке."},glass:{name:"Хрустальная",tag:"×2",desc:"×2 крепости при заварке. Может треснуть и выбыть из кладовой."},steel:{name:"Выдержанная",tag:"×1.5",desc:"×1.5 крепости, пока лежит на подносе и не заварена."},gold:{name:"Золотая",tag:"$",desc:"+$3, когда участвует в заварке."},lucky:{name:"Удачная",tag:"✿",desc:"Может дать +20 крепости или +$20 при заварке."},wild:{name:"Дикая",tag:"✺",desc:"Считается любой группой при сборке «Букета»."}},E=[{id:"jolly",name:"Заварник",glyph:"🫖",rarity:"common",cost:4,tint:"#f9dd9c",desc:"+4 крепости.",tags:"крепость",effect(t){t.mult+=4,t.log("+4 крепости","mult")}},{id:"cups",name:"Ромашковый",glyph:"🌼",rarity:"common",cost:5,tint:"#f06a55",desc:"Каждая карта-цветок в заварке даёт +3 крепости.",tags:"цветы",effect(t,e){const n=e.scored.filter(t=>"hearts"===t.suit||"wild"===t.enh).length;n&&(t.mult+=3*n,t.log("+"+3*n+" крепости","mult"))}},{id:"blades",name:"Листовой",glyph:"🍃",rarity:"common",cost:5,tint:"#b9c6e8",desc:"Каждая карта-лист в заварке даёт +3 крепости.",tags:"листья",effect(t,e){const n=e.scored.filter(t=>"spades"===t.suit||"wild"===t.enh).length;n&&(t.mult+=3*n,t.log("+"+3*n+" крепости","mult"))}},{id:"clover",name:"Пряный",glyph:"🌶️",rarity:"common",cost:5,tint:"#8fe3b0",desc:"Каждая карта-пряность в заварке даёт +3 крепости.",tags:"пряности",effect(t,e){const n=e.scored.filter(t=>"clubs"===t.suit||"wild"===t.enh).length;n&&(t.mult+=3*n,t.log("+"+3*n+" крепости","mult"))}},{id:"diamonds",name:"Ягодный",glyph:"🍒",rarity:"common",cost:5,tint:"#ffb27a",desc:"Каждая карта-ягода в заварке даёт +3 крепости.",tags:"ягоды",effect(t,e){const n=e.scored.filter(t=>"diamonds"===t.suit||"wild"===t.enh).length;n&&(t.mult+=3*n,t.log("+"+3*n+" крепости","mult"))}},{id:"even",name:"Чётный",glyph:"⚖",rarity:"common",cost:5,tint:"#a9d8ff",desc:"Каждая чётная карта в заварке (2, 4, 6, 8, 10) даёт +3 крепости.",tags:"чётные",effect(t,e){const n=e.scored.filter(t=>t.rank<=10&&t.rank%2==0).length;n&&(t.mult+=3*n,t.log("+"+3*n+" крепости","mult"))}},{id:"odd",name:"Нечётный",glyph:"☄",rarity:"common",cost:5,tint:"#d9c2ff",desc:"Каждая нечётная карта в заварке (A, 3, 5, 7, 9) даёт +3 крепости.",tags:"нечётные",effect(t,e){const n=e.scored.filter(t=>14===t.rank||t.rank<=9&&t.rank%2==1).length;n&&(t.mult+=3*n,t.log("+"+3*n+" крепости","mult"))}},{id:"faces",name:"Придворный",glyph:"♛",rarity:"common",cost:5,tint:"#f0c987",desc:"Каждая фигурная карта в заварке (J, Q, K) даёт +3 крепости.",tags:"фигурные",effect(t,e){const n=e.scored.filter(t=>t.rank>=11&&t.rank<=13).length;n&&(t.mult+=3*n,t.log("+"+3*n+" крепости","mult"))}},{id:"twin",name:"Двойной",glyph:"₂",rarity:"common",cost:4,tint:"#8fe3b0",desc:"Каждая двойка в заварке даёт +10 капель и +1 крепости.",tags:"двойки",effect(t,e){const n=e.scored.filter(t=>2===t.rank).length;n&&(t.chips+=10*n,t.mult+=1*n,t.log("+"+10*n+" капель, +"+n+" крепости","chip"))}},{id:"aces",name:"Тузовый",glyph:"A",rarity:"uncommon",cost:6,tint:"#f9dd9c",desc:"Каждый туз в заварке даёт +20 капель и +2 крепости.",tags:"тузы",effect(t,e){const n=e.scored.filter(t=>14===t.rank).length;n&&(t.chips+=20*n,t.mult+=2*n,t.log("+"+20*n+" капель, +"+2*n+" крепости","chip"))}},{id:"dancer",name:"Букетный",glyph:"✣",rarity:"uncommon",cost:7,tint:"#f0c987",desc:"×1.5 крепости, если все пять карт рецепта одной группы.",tags:"букет",effect(t,e){x.includes(e.type)&&(t.mult*=1.5,t.log("×1.5 крепости","xj"))}},{id:"avant",name:"Авангард",glyph:"◈",rarity:"uncommon",cost:7,tint:"#c8a6ff",desc:"+3 крепости за каждый чайник на полке (считая себя).",tags:"синергия",effect(t){const e=z.jokers.length;t.mult+=3*e,t.log("+"+3*e+" крепости","mult")}},{id:"board",name:"Тёмный лист",glyph:"▦",rarity:"uncommon",cost:7,tint:"#a9d8ff",desc:"×2 крепости, если на подносе осталась хотя бы одна карта и все они — листья или пряности.",tags:"тёмные группы",effect(t,e){const n=e.held;n.length>0&&n.every(t=>"spades"===t.suit||"clubs"===t.suit)&&(t.mult*=2,t.log("×2 крепости","xj"))}},{id:"juggler",name:"Большой поднос",glyph:"⚜",rarity:"uncommon",cost:7,tint:"#8fe3b0",desc:"+1 карта на подносе на время заказа.",tags:"размер подноса",effect(){}},{id:"romantic",name:"Тихий вечер",glyph:"♡",rarity:"uncommon",cost:6,tint:"#ff9c9c",desc:"×2 крепости, если после заварки на подносе осталось не больше 2 карт.",tags:"малая заварка",effect(t,e){e.held.length<=2&&(t.mult*=2,t.log("×2 крепости","xj"))}},{id:"bull",name:"Барышник",glyph:"♉",rarity:"uncommon",cost:7,tint:"#9fe3a5",desc:"+1 крепости за каждые полные $2 в кошельке.",tags:"деньги",effect(t){const e=Math.floor(z.money/2);e>0&&(t.mult+=e,t.log("+"+e+" крепости","mult"))}},{id:"executioner",name:"Церемониймейстер",glyph:"⚔",rarity:"uncommon",cost:7,tint:"#ff9c78",desc:"+10 крепости, если рецепт — «Квартет» или «Полный чайник».",tags:"сильные рецепты",effect(t,e){"four"!==e.type&&"full_house"!==e.type||(t.mult+=10,t.log("+10 крепости","mult"))}},{id:"banker",name:"Казначей",glyph:"$",rarity:"common",cost:5,tint:"#9fe3a5",desc:"+$3 в конце каждого обслуженного заказа.",tags:"экономика",effect(){}},{id:"alchemist",name:"Алхимик",glyph:"⚗",rarity:"rare",cost:10,tint:"#f9dd9c",desc:"×1.5 крепости.",tags:"крепость",effect(t){t.mult*=1.5,t.log("×1.5 крепости","xj")}},{id:"collector",name:"Коллекционер",glyph:"♜",rarity:"rare",cost:10,tint:"#f9dd9c",desc:"×1.5 крепости за каждый необычный чайник на полке.",tags:"синергия",effect(t){const e=z.jokers.filter(t=>"uncommon"===H(t.jid).rarity).length;e>0&&(t.mult*=Math.pow(1.5,e),t.log("×"+Number(Math.pow(1.5,e).toFixed(2))+" крепости","xj"))}},{id:"sniper",name:"Точный глаз",glyph:"⌖",rarity:"rare",cost:10,tint:"#ff9c78",desc:"×2 крепости, если в заварке не больше 3 карт.",tags:"малая заварка",effect(t,e){e.playedCount<=3&&e.playedCount>0&&(t.mult*=2,t.log("×2 крепости","xj"))}}],T=Object.fromEntries(E.map(t=>[t.id,t]));function H(t){return T[t]||E[0]}const $=[{id:"hook",name:"Мятный гость",glyph:"🌿",desc:"Карты 2 и 3 в заварке не приносят капель."},{id:"eye",name:"Торопливый гость",glyph:"⏳",desc:"На этот заказ даётся на одну замену меньше — 2 вместо 3."},{id:"psychic",name:"Педант",glyph:"🧐",desc:"Засчитывается только рецепт ровно из 5 ингредиентов. Меньше или больше — заказ не примут."},{id:"mark",name:"Сноб",glyph:"🎩",desc:"Фигурные карты (J, Q, K) не дают капель, хотя и входят в рецепт."},{id:"toad",name:"Скептик",glyph:"🤨",desc:"Базовые капли рецепта уменьшены вдвое."},{id:"ceiling",name:"Осторожный гость",glyph:"✋",desc:"За один раз можно заварить не больше 3 ингредиентов. Больше — заказ не примут."},{id:"needle",name:"Спешащий гость",glyph:"⏱️",desc:"На весь заказ даётся только одна заварка."},{id:"ash",name:"Закрытый нос",glyph:"😷",desc:"Ингредиенты не дают капель. Работают только рецепт и чайники."}],_=8,A=4,N=3,P=5,I=8,B=2;let z=null,D=!1,R="title",O=!1;const V="tuz-i-sudba-save-v1",q="tuz-i-sudba-best-v1";function J(){try{const t=JSON.parse(localStorage.getItem(q)||"null");return t&&"number"==typeof t.score?t:null}catch(t){return null}}function G(t,e){const n=J();if(!n||t>n.score)try{localStorage.setItem(q,JSON.stringify({score:t,hand:e||""}))}catch(t){}}function W(){if(z)try{localStorage.setItem(V,JSON.stringify({v:1,state:z}))}catch(t){}}function X(){try{const t=localStorage.getItem(V);if(!t)return null;const e=JSON.parse(t);return e&&1===e.v&&e.state&&Array.isArray(e.state.deck)?e.state:null}catch(t){return null}}function K(){try{localStorage.removeItem(V)}catch(t){}}function Q(){return z.nextId=(z.nextId||1)+1,z.nextId}function U(){const t=[];let e=0;for(const n of b)for(let s=2;s<=14;s++)t.push({id:"c"+ ++e,suit:n,rank:s,enh:null});return t}function F(t,e){const n=10*Math.round(100*Math.pow(2,t-1)/10);if(0===e)return{type:"small",target:Math.round(n),reward:3,boss:null,name:"Малый заказ"};if(1===e)return{type:"big",target:Math.round(1.5*n),reward:4,boss:null,name:"Большой заказ"};const s=$.filter(t=>t.id!==z.lastBoss),l=a(s);return z.lastBoss=l.id,{type:"boss",target:Math.round(2*n),reward:6,boss:l.id,name:"Капризный гость: "+l.name}}function Y(t){return $.find(e=>e.id===t)||null}function Z(){const t=z?z.lastBoss:null,e={ante:1,roundIndex:0,money:4,deck:U(),nextId:1e3,jokers:[],levels:{},handSize:8,handsMax:4,discardsMax:3,roundScore:0,totalScore:0,bestHand:null,handsPlayed:0,blind:null,lastBoss:t,phase:"blind",selected:[],drawPile:[],discardPile:[],hand:[],handsLeft:0,discardsLeft:0,firstHandDone:!1,playedView:[],cashout:null,shop:null,lastRound:null};z=e,e.blind=F(1,0)}function tt(){const t=z&&z.blind?z.blind.boss:null;return{hook:"hook"===t,eye:"eye"===t,psychic:"psychic"===t,mark:"mark"===t,toad:"toad"===t,ceiling:"ceiling"===t,needle:"needle"===t,ash:"ash"===t}}function et(){let t=z.handsMax;return tt().needle&&(t=1),t}function nt(){let t=z.discardsMax;return tt().eye&&(t-=1),Math.max(0,t)}function st(){let t=z.handSize;for(const e of z.jokers)"juggler"===e.jid&&(t+=1);return t}function at(t){return l(z.levels[t]||1,1,8)}function lt(t){return"wild"===t.enh}function it(t){const e=tt();return!!e.ash||!(!e.hook||2!==t.rank&&3!==t.rank)||!!(e.mark&&t.rank>=11&&t.rank<=13)}function ot(t){if(it(t))return 0;let e=v[t.rank];return"bonus"===t.enh&&(e+=30),e}const ct={high_card:1,pair:2,two_pair:3,three:4,straight:5,flush:6,full_house:7,four:8,straight_flush:9,five:11,flush_house:12,flush_five:13};function rt(t){return ct[t]||0}function dt(t){const e=k[t],n=at(t);return{chips:e.chips+(n-1)*M,mult:e.mult+2*(n-1),lvl:n}}function ut(t){const e=t.filter(t=>!lt(t));if(0===e.length)return!0;const n=e[0].suit;return e.every(t=>t.suit===n)}function ht(t){const e=Array.from(new Set(t.map(t=>t.rank))).sort((t,e)=>t-e);return 5!==e.length?0:e[4]-e[0]===4?e[4]:2===e[0]&&3===e[1]&&4===e[2]&&5===e[3]&&14===e[4]?5:0}function pt(t){const e={};for(const n of t)e[n.rank]=(e[n.rank]||0)+1;const n=Object.values(e).sort((t,e)=>e-t),s=ut(t),a=ht(t),l=n=>{const s=[];for(const a of t)e[a.rank]===n&&s.push(a);return s.slice(0,n)};let i="high_card",o=[t.slice().sort((t,e)=>e.rank-t.rank)[0]];if(5===n[0])i=s?"flush_five":"five",o=t.slice();else if(4===n[0])i="four",o=l(4);else if(3===n[0]&&2===n[1])i=s?"flush_house":"full_house",o=t.slice();else if(a&&s)i="straight_flush",o=t.slice();else if(s)i="flush",o=t.slice();else if(a)i="straight",o=t.slice();else if(3===n[0])i="three",o=l(3);else if(2===n[0]&&2===n[1]){i="two_pair";const n=Object.keys(e).filter(t=>2===e[t]).map(Number).sort((t,e)=>e-t).slice(0,2);o=t.filter(t=>n.includes(t.rank))}else 2===n[0]&&(i="pair",o=l(2));return{type:i,cards:o}}function ft(t,e){const n=[],s=[];return function a(l){if(s.length!==e)for(let e=l;e<t.length;e++)s.push(t[e]),a(e+1),s.pop();else n.push(s.slice())}(0),n}function mt(t){if(!t||0===t.length)return null;if(t.length<5){const e={};for(const n of t)e[n.rank]=(e[n.rank]||0)+1;const n=Object.values(e).sort((t,e)=>e-t),s=n=>t.filter(t=>e[t.rank]===n).slice(0,n);return 4===n[0]?{type:"four",cards:t.slice()}:3===n[0]?{type:"three",cards:s(3)}:2===n[0]&&2===n[1]?{type:"two_pair",cards:t.slice()}:2===n[0]?{type:"pair",cards:s(2)}:{type:"high_card",cards:[t.slice().sort((t,e)=>e.rank-t.rank)[0]]}}let e=null;for(const n of ft(t,5)){const t=pt(n);(!e||rt(t.type)>rt(e.type))&&(e=t)}return e}function gt(){const t=st();let e=0;for(;z.hand.length<t&&e++<120;){if(!z.drawPile.length){if(!z.discardPile.length)break;z.drawPile=c(z.discardPile),z.discardPile=[]}z.hand.push(z.drawPile.pop())}bt()}function bt(){z.hand.sort((t,e)=>t.rank-e.rank||b.indexOf(t.suit)-b.indexOf(e.suit))}function yt(){ee(),z.phase="play",z.roundScore=0,z.handsPlayed=0,z.handsLeft=et(),z.discardsLeft=nt(),z.firstHandDone=!1,z.hand=[],z.selected=[],z.playedView=[],z.drawPile=c(z.deck.slice()),z.discardPile=[],gt(),Xt(),W(),m("shuffle")}async function vt(){if(!z||"play"!==z.phase||D)return;const t=z.hand.filter(t=>z.selected.includes(t.id));if(!t.length)return;if(t.length>5)return void Ht("За один раз можно заварить не больше 5 ингредиентов");const s=tt();if(s.ceiling&&t.length>3)return m("deny"),void Ht("Осторожный гость: не больше 3 ингредиентов за раз");if(s.psychic&&5!==t.length)return m("deny"),void Ht("Педант: нужен рецепт ровно из 5 ингредиентов");if(z.handsLeft<=0)return;D=!0,z.phase="scoring",Wt(),m("play");const a=mt(t),o=a.cards.slice().sort((t,e)=>t.rank-e.rank||b.indexOf(t.suit)-b.indexOf(e.suit)),c=new Set(a.cards.map(t=>t.id)),d=z.hand.filter(t=>!z.selected.includes(t.id));z.hand=d,z.selected=[],z.playedView=t.slice().sort((t,e)=>t.rank-e.rank||b.indexOf(t.suit)-b.indexOf(e.suit)),z.handsLeft-=1,z.handsPlayed+=1,z.firstHandDone=!0,Ot(),Vt(),e("#playzone .card").forEach(t=>{c.has(t.dataset.id)||t.classList.add("dim")}),Dt();const u=at(a.type),h=dt(a.type),p={chips:s.toad?Math.round(h.chips/2):h.chips,mult:h.mult,logs:[],log(t,e){this.logs.push({text:t,cls:e})}};Ct.ledger.classList.remove("idle"),Ct.ledChips.textContent=i(p.chips),Ct.ledMult.textContent=i(p.mult),Ct.handName.innerHTML="<b>"+k[a.type].name+"</b>"+(u>1?" · уровень "+u:"");const f=r?0:100,g={};e("#playzone .card").forEach(t=>{g[t.dataset.id]=t}),await n(f);for(const t of a.cards){const e=g[t.id],s=ot(t);if(s>0?(p.chips+=s,Ct.ledChips.textContent=i(p.chips),e&&(e.classList.add("scoring"),$t(e,"+"+s,"chip")),m("chip"),await n(.6*f)):e&&it(t)&&(e.classList.add("dim"),await n(.35*f)),!it(t)&&t.enh){const s=t.enh;"mult"===s?(p.mult+=4,Ct.ledMult.textContent=i(p.mult),e&&$t(e,"+4 крепости","mult"),m("mult"),await n(.7*f)):"glass"===s?(p.mult=kt(2*p.mult),Ct.ledMult.textContent=i(p.mult),e&&$t(e,"×2 крепости","x"),m("xj"),await n(.7*f)):"lucky"===s?(Math.random()<1/3&&(p.mult+=20,Ct.ledMult.textContent=i(p.mult),e&&$t(e,"+20 крепости","mult"),m("mult")),Math.random()<.2&&(z.money+=20,Dt(),e&&$t(e,"+$20","money"),m("coin")),await n(.7*f)):"gold"===s&&(z.money+=3,Dt(),e&&$t(e,"+$3","money"),m("coin"),await n(.7*f))}}const y=d.filter(t=>"steel"===t.enh).length;for(let t=0;t<y;t++)p.mult=kt(1.5*p.mult),Ct.ledMult.textContent=i(p.mult),m("xj"),await n(.8*f);const v={scored:a.cards,held:d,playedCount:t.length,type:a.type};for(const t of z.jokers){const e=H(t.jid),s={chips:p.chips,mult:p.mult};try{e.effect(p,v)}catch(t){}if(p.chips!==s.chips||Math.abs(p.mult-s.mult)>.001){Ct.ledChips.textContent=i(p.chips),Ct.ledMult.textContent=i(p.mult);const t=Ct.jokers.querySelector('[data-jid="'+e.id+'"]');t&&t.classList.add("fire"),m(p.mult/(s.mult||1)>=1.15?"xj":"mult"),await n(.85*f),t&&t.classList.remove("fire")}}const w=Math.max(0,Math.round(p.chips*p.mult));z.roundScore+=w;const x=!z.bestHand||w>z.bestHand.total;x&&(z.bestHand={type:a.type,total:w,name:k[a.type].name}),Ct.score.textContent=i(z.roundScore),Ct.fill.style.width=l(z.roundScore/z.blind.target*100,0,100)+"%",wt(w,x),m("score");const L=z.roundScore>=z.blind.target;L&&Ct.fill.parentElement.classList.add("flash"),await n(f*(L?2.6:1.9)),Ct.fill.parentElement.classList.remove("flash");const M=o.filter(t=>"glass"===t.enh&&!it(t)&&Math.random()<.25).map(t=>t.id);M.length&&(z.deck=z.deck.filter(t=>!M.includes(t.id)),z.discardPile=z.discardPile.filter(t=>!M.includes(t.id)),m("glass"),Ht("Хрустальная карта треснула — она выбыла из кладовой"),await n(1.2*f)),u<8&&(z.levels[a.type]=u+1,rt(a.type)>=2&&Ht("«"+k[a.type].name+"» — уровень "+(u+1),1500)),z.playedView=[],z.discardPile.push(...o.filter(t=>!M.includes(t.id))),z.hand=d,Vt(),gt(),Ot(),Dt(),Gt(),D=!1,z.phase="play",Wt(),W(),L?Mt():z.handsLeft<=0&&jt()}function kt(t){return Math.round(100*t)/100}function wt(t,e){const n=Ct.ledger.getBoundingClientRect(),s=Et.getBoundingClientRect(),a=document.createElement("div");a.className="float big",a.textContent="+"+i(t)+(e?" ✦":""),a.style.left=l(n.left+n.width/2-s.left,50,s.width-50)+"px",a.style.top=Math.max(10,n.top-s.top-30)+"px",Et.appendChild(a),setTimeout(()=>a.remove(),1100)}async function xt(){if(!z||"play"!==z.phase||D)return;const t=z.hand.filter(t=>z.selected.includes(t.id));if(!t.length||z.discardsLeft<=0)return;D=!0,m("discard");const s=new Set(z.selected);z.discardsLeft-=1,z.hand=z.hand.filter(t=>!s.has(t.id)),e("#hand .card").forEach(t=>{s.has(t.dataset.id)&&t.classList.add("gone")}),z.selected=[],Dt(),Wt(),await n(r?0:230),z.discardPile.push(...t),gt(),Ot(),Gt(),Wt(),D=!1,W()}function Lt(){const t=z.blind,e=1*Math.max(0,z.handsLeft),n=Math.min(5,Math.floor(z.money/5));let s=0;for(const t of z.jokers)"banker"===t.jid&&(s+=3);return{base:t.reward,handsBonus:e,interest:n,banker:s,hands:Math.max(0,z.handsLeft),total:t.reward+e+n+s}}function Mt(){z.phase="cashout",Wt(),m("win"),z.cashout=Lt(),W(),setTimeout(()=>{"cashout"===z.phase&&le()},r?60:420)}function jt(){z.phase="gameover",Wt(),G(z.totalScore+z.roundScore,z.bestHand?z.bestHand.name:""),m("lose"),K(),setTimeout(ie,r?60:380)}function St(){if(z.shop=null,z.cashout=null,z.playedView=[],z.hand=[],z.selected=[],"boss"===z.blind.type){if(z.ante+=1,z.roundIndex=0,z.ante>8)return void oe()}else z.roundIndex+=1;z.blind=F(z.ante,z.roundIndex),z.phase="blind",z.roundScore=0,z.handsLeft=et(),z.discardsLeft=nt(),W(),Dt(),ae()}const Ct={app:t("#app"),title:t("#scr-title"),game:t("#scr-game"),ledger:t("#ledger"),ledChips:t("#ledChips"),ledMult:t("#ledMult"),jokers:t("#jokers"),playzone:t("#playzone"),hand:t("#hand"),handWrap:t("#handWrap"),handName:t("#handName"),score:t("#hudScore"),fill:t("#hudFill"),scrim:t("#scrim"),overlay:t("#overlay"),toast:t("#toast"),btnPlay:t("#btnPlay"),btnDiscard:t("#btnDiscard")},Et=Ct.app;let Tt=null;function Ht(t,e){Ct.toast.textContent=t,Ct.toast.classList.add("on"),clearTimeout(Tt),Tt=setTimeout(()=>Ct.toast.classList.remove("on"),e||1700)}function $t(t,e,n){if(!t)return;const s=t.getBoundingClientRect(),a=Et.getBoundingClientRect(),i=document.createElement("div");i.className="float "+(n||""),i.textContent=e,i.style.left=l(s.left+s.width/2-a.left,34,a.width-34)+"px",i.style.top=Math.round(s.top-a.top)-4+"px",Et.appendChild(i),setTimeout(()=>i.remove(),1e3)}function _t(){const t=Et.clientWidth||window.innerWidth,e=z&&z.hand?z.hand.length:0;let n=Math.floor((t-28)/(1+.68*Math.max(0,e-1)));n=l(n,40,64),document.documentElement.style.setProperty("--cw",n+"px");const s=l(Math.floor((t-40)/5.5),38,Math.min(n,62));document.documentElement.style.setProperty("--pw",s+"px"),Ct.handWrap&&(Ct.handWrap.style.minHeight=Math.round(1.42*n+22)+"px")}const At=new Map;function Nt(t,e){const n=e||16,s=t+"|"+n;if(At.has(s))return At.get(s);const a=document.createElement("canvas");a.width=n,a.height=n;const l=a.getContext("2d",{willReadFrequently:!0});l.clearRect(0,0,n,n),l.fillStyle="#000",l.textAlign="center",l.textBaseline="middle",l.font="700 "+Math.round(.92*n)+'px "Segoe UI Symbol","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif',l.fillText(t,n/2,n/2+.03*n);const i=l.getImageData(0,0,n,n),o=i.data;for(let t=0;t<o.length;t+=4){const e=o[t+3]>110;o[t]=0,o[t+1]=0,o[t+2]=0,o[t+3]=e?255:0}l.putImageData(i,0,0);const c=a.toDataURL("image/png");return At.set(s,c),c}function Pt(t){return"--pm:url("+Nt(t,16)+")"}function It(t,e,n){return'<span class="px '+(e||"")+'" style="'+(n?"color:"+n+";":"")+Pt(t)+'"></span>'}function Bt(){e("[data-spr]").forEach(t=>{t.style.setProperty("--pm","url("+Nt(t.dataset.spr,16)+")")})}function zt(t,e){const n=e||{},s=document.createElement("button");s.type="button",s.className="card"+(g[t.suit].red?" red":""),s.dataset.id=t.id;const a=y[t.rank],l=g[t.suit].s,i=it(t);if(i&&s.classList.add("blocked"),s.innerHTML='<span class="corner tl"><span class="rk">'+a+'</span><span class="su">'+l+"</span></span>"+'<span class="pip">'+l+"</span>"+'<span class="val">'+(i?"0":ot(t))+"</span>",t.enh){const e=document.createElement("span");e.className="enh",e.dataset.e=t.enh,e.textContent=C[t.enh].tag,s.appendChild(e),s.title=C[t.enh].name+" — "+C[t.enh].desc}return s.setAttribute("aria-label",a+" "+g[t.suit].name+(t.enh?", "+C[t.enh].name:"")+(i?", обесценена":"")),n.onClick&&s.addEventListener("click",e=>{e.preventDefault(),n.onClick(t)}),n.disabled&&(s.disabled=!0,s.style.pointerEvents="none"),s}function Dt(){const n=z.blind;t("#hudAnte").textContent=z.ante,t("#hudBlind").textContent="boss"===n.type?"Гость · "+(Y(n.boss)?Y(n.boss).name:""):"small"===n.type?"Малый заказ":"Большой заказ",t("#hudMoney").textContent="$"+z.money,Ct.score.textContent=i(z.roundScore),t("#hudTarget").textContent=i(n.target),Ct.fill.style.width=l(z.roundScore/n.target*100,0,100)+"%",t("#hudHands").innerHTML="заварки <b>"+Math.max(0,z.handsLeft)+"</b>",t("#hudDiscards").innerHTML="замены <b>"+Math.max(0,z.discardsLeft)+"</b>",t("#hudHands").classList.toggle("low",z.handsLeft<=1),t("#hudDiscards").classList.toggle("low",z.discardsLeft<=0),e("#hudAware i").forEach((t,e)=>t.classList.toggle("on",e<=z.roundIndex)),t("#discLeft").textContent=Math.max(0,z.discardsLeft),t("#playLeft").textContent=Math.max(0,z.handsLeft)}function Rt(){Ct.jokers.innerHTML="",z.jokers.forEach((t,e)=>{const n=H(t.jid),s=document.createElement("button");s.type="button",s.className="joker",s.dataset.r=n.rarity,s.dataset.jid=n.id,s.innerHTML='<span class="gl" style="color:'+n.tint+'">'+n.glyph+"</span>"+'<span class="nm">'+o(n.name)+"</span>"+((t.count||1)>1?'<span class="stack">×'+t.count+"</span>":""),s.addEventListener("click",()=>se(e)),Ct.jokers.appendChild(s)});for(let t=0;t<Math.max(0,5-z.jokers.length);t++){const t=document.createElement("div");t.className="jslot",t.textContent="✧",Ct.jokers.appendChild(t)}}function Ot(){Ct.hand.innerHTML="";const t=new Set(z.selected);z.hand.forEach((e,n)=>{const s=zt(e,{onClick:()=>Kt(e.id)});t.has(e.id)&&s.classList.add("sel"),s.style.zIndex=String(t.has(e.id)?60+n:10+n),s.setAttribute("aria-pressed",t.has(e.id)?"true":"false"),Ct.hand.appendChild(s)})}function Vt(){Ct.playzone.innerHTML="";for(const t of z.playedView){const e=zt(t,{disabled:!0});Ct.playzone.appendChild(e)}}function qt(){return mt(z.hand.filter(t=>z.selected.includes(t.id)))}function Jt(t){if(!t.length)return null;const e=mt(t),n=tt(),s=dt(e.type);let a=n.toad?Math.round(s.chips/2):s.chips,l=s.mult;for(const t of e.cards)it(t)||(a+=v[t.rank]+("bonus"===t.enh?30:0),"mult"===t.enh&&(l+=4),"glass"===t.enh&&(l*=2));const i=z.hand.filter(e=>!t.some(t=>t.id===e.id));for(const t of i)"steel"===t.enh&&(l*=1.5);const o={chips:a,mult:l,log(){}},c={scored:e.cards,held:i,playedCount:t.length,type:e.type};for(const t of z.jokers)try{H(t.jid).effect(o,c)}catch(t){}return{chips:Math.round(o.chips),mult:o.mult,total:Math.round(o.chips*o.mult),type:e.type}}function Gt(){const t=qt();if(!t)return Ct.ledger.classList.add("idle"),Ct.ledChips.textContent="0",Ct.ledMult.textContent="0",void(Ct.handName.innerHTML="выберите ингредиенты");Ct.ledger.classList.remove("idle");const e=at(t.type),n=dt(t.type);D||(Ct.ledChips.textContent=i(tt().toad?Math.round(n.chips/2):n.chips),Ct.ledMult.textContent=i(n.mult)),Ct.ledger.classList.toggle("hot",rt(t.type)>=7);let s="";const a=tt();a.psychic&&5!==z.selected.length&&(s=' · <b style="color:#f08a6f">нужно ровно 5</b>'),a.ceiling&&z.selected.length>3&&(s=' · <b style="color:#f08a6f">максимум 3</b>');let l="";if(!s){const t=Jt(z.hand.filter(t=>z.selected.includes(t.id)));t&&t.total>0&&(l=" · ≈ <b>"+i(t.total)+"</b>")}Ct.handName.innerHTML="<b>"+k[t.type].name+"</b>"+(e>1?" · уровень "+e:"")+s+l}function Wt(){const t=z.selected.length,e="play"===z.phase&&!D;Ct.btnPlay.disabled=!(e&&t>0&&z.handsLeft>0),Ct.btnDiscard.disabled=!(e&&t>0&&z.discardsLeft>0)}function Xt(){z&&(Dt(),Rt(),Ot(),Vt(),Gt(),Wt(),_t())}function Kt(t){if(!z||"play"!==z.phase||D)return;const n=z.selected.indexOf(t);if(n>=0)z.selected.splice(n,1),m("untick");else{if(z.selected.length>=5)return m("deny"),void Ht("За один раз можно заварить не больше 5 ингредиентов");if(tt().ceiling&&z.selected.length>=3)return m("deny"),void Ht("Осторожный гость: не больше 3 ингредиентов");z.selected.push(t),m("tick")}const s='#hand .card[data-id="'+t+'"]',a=Ct.hand.querySelector(s);a&&a.classList.toggle("sel",z.selected.includes(t)),e("#hand .card").forEach((t,e)=>{t.style.zIndex=String(z.selected.includes(t.dataset.id)?60+e:10+e)}),Gt(),Wt()}function Qt(t){R=t,Ct.title.classList.toggle("active","title"===t),Ct.game.classList.toggle("active","game"===t)}function Ut(){const e=J();t("#bestLine").textContent=e?"лучший аромат: "+i(e.score)+(e.hand?" · "+e.hand:""):"";const n=t("#btnContinue"),s=X();n.hidden=!s,s&&(s.blind,n.textContent="Продолжить · сезон "+(s.ante||1))}function Ft(){ee(),K(),Z(),z.totalScore=0,Qt("game"),Xt(),W(),ae()}function Yt(){const t=X();if(t)return z=t,D=!1,z.playedView=[],Array.isArray(z.hand)||(z.hand=[]),Array.isArray(z.selected)||(z.selected=[]),Array.isArray(z.jokers)||(z.jokers=[]),z.levels||(z.levels={}),Array.isArray(z.deck)&&z.deck.length||(z.deck=U()),Qt("game"),"cashout"===z.phase?(Xt(),void le()):"shop"===z.phase?(Xt(),void fe()):"play"===z.phase?(z.hand.length||(z.drawPile=z.drawPile||[],gt()),Xt(),void W()):void("gameover"!==z.phase&&"victory"!==z.phase?("scoring"===z.phase&&(z.phase="blind",z.hand=[],z.playedView=[]),Xt(),ae()):Xt());Ut()}function Zt(){Qt("title"),Ut()}function te(e,n){Ct.overlay.innerHTML='<div class="panel '+(n||"")+'">'+e+"</div>",Ct.overlay.classList.add("on"),Ct.scrim.classList.add("on"),O=!0;const s=t("#closeX");s&&s.addEventListener("click",ee)}function ee(){Ct.overlay.classList.remove("on"),Ct.scrim.classList.remove("on"),Ct.overlay.innerHTML="",O=!1}function ne(t){return Math.round(1.5*z.jokers.length+("rare"===t.rarity?2:0))}function se(e){const n=z.jokers[e];if(!n)return;const s=H(n.jid),a="play"===z.phase||"shop"===z.phase||"blind"===z.phase||"cashout"===z.phase,l=ne(s);te('<div class="gl-big" style="color:'+s.tint+'">'+s.glyph+'</div><h2 style="font-size:25px">'+o(s.name)+'</h2><p class="sub">'+S[s.rarity].label+" чайник"+((n.count||1)>1?" · экземпляров: "+n.count:"")+"</p><p>"+o(s.desc)+'</p><div class="actions">'+(a?'<button class="btn btn-line" id="btnSellJoker">Продать за $'+l+"</button>":"")+'<button class="btn btn-ghost" id="closeX">Закрыть</button></div>',"dark");const i=t("#btnSellJoker");i&&i.addEventListener("click",()=>{"blind"!==z.phase&&"cashout"!==z.phase&&(z.jokers=z.jokers.filter((t,n)=>n!==e),z.money+=l,m("coin"),Ht("«"+s.name+"» продан за $"+l),ee(),Dt(),Rt(),_t(),Gt(),W(),"shop"===z.phase&&fe())})}function ae(){const e=z.blind,n=Y(e.boss),s=et(),a=nt();z.handsLeft=s,z.discardsLeft=a,Dt();const l=n?"Капризный гость: "+n.name:"small"===e.type?"Малый заказ":"Большой заказ",c=n?"сезон "+z.ante+" · третий заказ":"сезон "+z.ante+" · заказ "+(z.roundIndex+1)+" из 3";te('<div class="blind-mark"'+(n?' style="color:#e0654a"':"")+">"+(n?n.glyph:"small"===e.type?"◆":"◈")+"</div><h2>"+o(l)+'</h2><p class="sub">'+c+'</p><div class="target-big"><b>'+i(e.target)+"</b><span>нужно аромата</span></div>"+(n?'<div class="curse"><div class="t">причуда гостя</div><p>'+o(n.desc)+"</p></div>":"")+'<div class="rule"></div><div class="stat-row"><span class="k">заварок на заказ</span><span class="v">'+s+'</span></div><div class="stat-row"><span class="k">замен</span><span class="v">'+a+'</span></div><div class="stat-row"><span class="k">награда</span><span class="v money">$'+e.reward+"</span></div>"+(n?"":'<p style="margin-top:12px;font-size:12.5px">Соберите нужный аромат из 1–5 ингредиентов. Каждая неиспользованная заварка добавит доллар к плате.</p>')+'<div class="actions"><button class="btn btn-brass" id="btnStartBlind">Начать заказ</button></div>',"dark"),t("#btnStartBlind").addEventListener("click",yt)}function le(){const e=z.cashout||Lt();z.cashout=e,te('<h2>Заказ обслужен</h2><p class="sub">сезон '+z.ante+" · счёт "+i(z.roundScore)+'</p><div class="stat-row"><span class="k">плата за заказ</span><span class="v money">$'+e.base+'</span></div><div class="stat-row"><span class="k">неиспользованных заварок: '+e.hands+'</span><span class="v money">$'+e.handsBonus+'</span></div><div class="stat-row"><span class="k">проценты с выручки</span><span class="v money">$'+e.interest+"</span></div>"+(e.banker?'<div class="stat-row"><span class="k">Казначей</span><span class="v money">$'+e.banker+"</span></div>":"")+'<div class="rule"></div><div class="stat-row"><span class="k">итого в кошелёк</span><span class="v money">$'+e.total+'</span></div><div class="stat-row"><span class="k">всего аромата</span><span class="v">'+i(z.totalScore+z.roundScore)+'</span></div><div class="actions"><button class="btn btn-brass" id="btnTake">Забрать $'+e.total+"</button></div>",""),t("#btnTake").addEventListener("click",()=>{z.money+=e.total,z.totalScore+=z.roundScore,z.cashout=null,m("coin"),ee(),Dt(),W(),fe()})}function ie(){const e=J(),n=z.totalScore+z.roundScore;te('<h2>Гость ушёл недовольным</h2><p class="sub">'+(z.blind&&"boss"===z.blind.type?"капризный гость не обслужен":"заказ не обслужен")+'</p><p>Аромата не хватило. Чайники важнее, чем кажется: в следующий раз начните с них.</p><div class="rule"></div><div class="stat-row"><span class="k">сезон</span><span class="v">'+z.ante+' из 8</span></div><div class="stat-row"><span class="k">аромат заказа</span><span class="v">'+i(z.roundScore)+" / "+i(z.blind.target)+'</span></div><div class="stat-row"><span class="k">всего аромата</span><span class="v">'+i(n)+"</span></div>"+(z.bestHand?'<div class="stat-row"><span class="k">лучший рецепт</span><span class="v">'+o(z.bestHand.name)+" · "+i(z.bestHand.total)+"</span></div>":"")+(e?'<div class="stat-row"><span class="k">лучший результат</span><span class="v">'+i(e.score)+"</span></div>":"")+'<div class="actions"><button class="btn btn-brass" id="btnNewGame3">Новая партия</button><button class="btn btn-ghost" id="btnToTitle2">В титул</button></div>',"dark"),t("#btnNewGame3").addEventListener("click",()=>{ee(),Ft()}),t("#btnToTitle2").addEventListener("click",()=>{ee(),z=null,Zt()})}function oe(){z.phase="victory",G(z.totalScore+z.roundScore,z.bestHand?z.bestHand.name:""),K(),m("win"),te('<div class="blind-mark" style="color:#f9dd9c">✦</div><h2>Сезон закрыт</h2><p class="sub">восемь сезонов позади</p><p>Вы обслужили всех капризных гостей и закрыли сезон с лучшим чаем в округе. Лавка процветает.</p><div class="rule"></div><div class="stat-row"><span class="k">заварок</span><span class="v">'+z.handsPlayed+'</span></div><div class="stat-row"><span class="k">всего аромата</span><span class="v">'+i(z.totalScore+z.roundScore)+"</span></div>"+(z.bestHand?'<div class="stat-row"><span class="k">лучший рецепт</span><span class="v">'+o(z.bestHand.name)+" · "+i(z.bestHand.total)+"</span></div>":"")+'<div class="actions"><button class="btn btn-brass" id="btnNewGame2">Новая партия</button><button class="btn btn-ghost" id="btnToTitle">В титул</button></div>',"dark"),t("#btnNewGame2").addEventListener("click",()=>{ee(),Ft()}),t("#btnToTitle").addEventListener("click",()=>{ee(),z=null,Zt()})}function ce(){te('<h2>Как играть</h2><p class="sub">коротко и без воды</p><ul class="rules-list"><li><b>1</b><span>Каждый заказ приносит цель по аромату. Число заварок и замен ограничено.</span></li><li><b>2</b><span>Выберите от 1 до 5 карт-ингредиентов и нажмите «Заварить». Они складываются в рецепт: он даёт базовые капли и крепость.</span></li><li><b>3</b><span>Карты добавляют капли (J, Q, K — 10, туз — 11), затем срабатывают чайники. Итог: капли × крепость = аромат.</span></li><li><b>4</b><span>«Замена» меняет ненужные карты и не тратит заварки. Но замены тоже не бесконечны.</span></li><li><b>5</b><span>Каждый заваренный рецепт растёт в уровне: в следующий раз он даст больше аромата.</span></li><li><b>6</b><span>В чайной лавке покупайте чайники — постоянные бонусы на всю партию, рецепты и добавки. Деньги в кошельке приносят проценты.</span></li><li><b>7</b><span>Третий заказ в каждом сезоне — капризный гость со своей причудой. Прочитайте её до старта. Проведите 8 сезонов, чтобы победить.</span></li><li><b>8</b><span>Победа повышает мастерство на уровень. С каждым уровнем цели всех заказов растут на 25%. Визитку мастера можно открыть на титуле и поделиться ею с друзьями.</span></li></ul><div class="actions"><button class="btn btn-brass" id="closeX">Понятно</button></div>',"")}function re(){te('<h2>Рецепты</h2><p class="sub">базовые значения, они растут с уровнем</p><table class="hand-table"><thead><tr><th>рецепт</th><th style="text-align:right">капли × крепость</th></tr></thead><tbody>'+w.map(t=>{const e=k[t],n=z?at(t):1,s=e.chips+(n-1)*M,a=e.mult+2*(n-1);return"<tr"+(n>1?' class="hl"':"")+"><td>"+e.name+(e.how?'<div class="rec-how">'+e.how+'</div>':"")+(n>1?" · ур. "+n:"")+'</td><td class="num">'+s+" × "+a+"</td></tr>"}).join("")+'</tbody></table><div class="actions"><button class="btn btn-brass" id="closeX">Закрыть</button></div>',"")}function de(){z&&(te('<h2>Пауза</h2><p class="sub">партия сохраняется автоматически</p><div class="stat-row"><span class="k">сезон</span><span class="v">'+z.ante+' из 8</span></div><div class="stat-row"><span class="k">кошелёк</span><span class="v money">$'+z.money+'</span></div><div class="stat-row"><span class="k">всего аромата</span><span class="v">'+i(z.totalScore+z.roundScore)+'</span></div><div class="actions"><button class="btn btn-brass" id="closeX">Продолжить</button><div class="row"><button class="btn btn-line" id="btnRules2">Правила</button><button class="btn btn-line" id="btnHands2">Рецепты</button></div><button class="btn btn-ghost" id="btnAbandon">Покинуть партию</button></div>',"dark"),t("#btnRules2").addEventListener("click",ce),t("#btnHands2").addEventListener("click",re),t("#btnAbandon").addEventListener("click",()=>{K(),ee(),z=null,Zt()}))}const ue=[{id:"hand",name:"Термос",glyph:"⧗",desc:"+1 заварка в каждом заказе до конца партии.",cost:8,apply:()=>(z.handsMax+=1,"Заварок на заказ: "+z.handsMax)},{id:"discard",name:"Ситечко",glyph:"◌",desc:"+1 замена в каждом заказе до конца партии.",cost:6,apply:()=>(z.discardsMax+=1,"Замен на заказ: "+z.discardsMax)},{id:"lesson",name:"Старинный рецепт",glyph:"✎",desc:"Повышает уровень случайного сильного рецепта.",cost:5,apply(){const t=["pair","two_pair","three","straight","flush","full_house","four"].filter(t=>at(t)<8);if(!t.length)return z.money+=5,"Повышать нечего — вернули $5";const e=a(t);return z.levels[e]=at(e)+1,"«"+k[e].name+"» теперь уровня "+z.levels[e]}},{id:"polish",name:"Щепотка сахара",glyph:"✧",desc:"Подслащивает случайную карту из кладовой: +30 капель.",cost:4,apply(){const t=z.deck.filter(t=>!t.enh);if(!t.length)return z.money+=4,"Нечего подслащивать — вернули $4";const e=a(t);return e.enh="bonus","Подслащена карта "+y[e.rank]+g[e.suit].s}},{id:"wax",name:"Ложка мёда",glyph:"❖",desc:"Даёт случайной карте из кладовой +4 крепости.",cost:5,apply(){const t=z.deck.filter(t=>!t.enh);if(!t.length)return z.money+=5,"Нет свободных карт — вернули $5";const e=a(t);return e.enh="mult","Медовой стала карта "+y[e.rank]+g[e.suit].s}},{id:"glass",name:"Ледяная глазурь",glyph:"◈",desc:"Случайная карта из кладовой становится хрустальной: ×2 крепости, но может треснуть.",cost:6,apply(){const t=z.deck.filter(t=>!t.enh);if(!t.length)return z.money+=6,"Нет свободных карт — вернули $6";const e=a(t);return e.enh="glass","Хрустальной стала карта "+y[e.rank]+g[e.suit].s}},{id:"steel",name:"Глиняная обмазка",glyph:"▣",desc:"Случайная карта из кладовой становится выдержанной: ×1.5 крепости, пока лежит на подносе.",cost:5,apply(){const t=z.deck.filter(t=>!t.enh);if(!t.length)return z.money+=5,"Нет свободных карт — вернули $5";const e=a(t);return e.enh="steel","Выдержанной стала карта "+y[e.rank]+g[e.suit].s}},{id:"gold",name:"Золотая пыльца",glyph:"✦",desc:"Случайная карта из кладовой становится золотой: +$3, когда участвует в заварке.",cost:5,apply(){const t=z.deck.filter(t=>!t.enh);if(!t.length)return z.money+=5,"Нет свободных карт — вернули $5";const e=a(t);return e.enh="gold","Золотой стала карта "+y[e.rank]+g[e.suit].s}},{id:"lucky",name:"Талисман удачи",glyph:"✿",desc:"Случайная карта из кладовой становится удачной: шанс на +20 крепости и +$20.",cost:5,apply(){const t=z.deck.filter(t=>!t.enh);if(!t.length)return z.money+=5,"Нет свободных карт — вернули $5";const e=a(t);return e.enh="lucky","Удачной стала карта "+y[e.rank]+g[e.suit].s}},{id:"wild",name:"Дикая краска",glyph:"✺",desc:"Случайная карта из кладовой становится дикой: считается любой группой для «Букета».",cost:4,apply(){const t=z.deck.filter(t=>!t.enh);if(!t.length)return z.money+=4,"Нет свободных карт — вернули $4";const e=a(t);return e.enh="wild","Дикой стала карта "+y[e.rank]+g[e.suit].s}}];function he(t){const e="rare"===t.rarity?3:"uncommon"===t.rarity?2:1;return t.cost+s(e+1)}function pe(t){const e=new Set(z.jokers.map(t=>t.jid)),n=[];let s=0;for(let l=0;l<t;l++){if(Math.random()<.18&&s>0){const t=a(ue);n.push({kind:"boost",id:t.id,price:t.cost,sold:!1});continue}s++;const t=Math.random(),l=t>.94?"rare":t>.72?"uncommon":"common";let i=E.filter(t=>t.rarity===l&&!e.has(t.id));i.length||(i=E.filter(t=>!e.has(t.id))),i.length||(i=E);const o=a(i);e.add(o.id),n.push({kind:"joker",id:o.id,price:he(o),sold:!1})}return n}function fe(){z.phase="shop",z.shop||(z.shop={items:pe(3),rerolls:0,rerollCost:2}),W();const n=z.shop.items.map((t,e)=>{const n="joker"===t.kind,s=n?H(t.id):ue.find(e=>e.id===t.id),a=n&&z.jokers.length>=5,l=!t.sold&&!a&&z.money>=t.price,i=t.sold?"куплено":a?"нет места":"$"+t.price;return'<div class="shop-item'+(t.sold?" sold":"")+'"><div class="ico" data-r="'+(n?s.rarity:"common")+'" style="color:'+(n?s.tint:"#c9b8da")+'">'+s.glyph+'</div><div class="body"><div class="nm">'+o(s.name)+(n?' <span style="font-size:10px;letter-spacing:.1em;color:#8b78a2;text-transform:uppercase">'+S[s.rarity].label+"</span>":"")+'</div><div class="ds">'+o(s.desc)+'</div></div><button class="buy" data-buy="'+e+'" '+(l?"":"disabled")+">"+i+"</button></div>"}).join(""),s=z.jokers.length?z.jokers.map(t=>H(t.jid).glyph).join(" "):"пусто";te('<h2>Чайная лавка</h2><p class="sub">кошелёк $'+z.money+" · чайники "+z.jokers.length+'/5</p><div class="shop-items">'+n+'</div><button class="btn btn-line reroll" id="btnReroll" '+(z.money>=z.shop.rerollCost?"":"disabled")+">Обновить витрину · $"+z.shop.rerollCost+'</button><div class="shop-foot"><button class="btn btn-brass" id="btnNextBlind">К заказу</button></div><p class="shop-note">полка: '+s+"</p>","dark"),e("#overlay [data-buy]").forEach(t=>t.addEventListener("click",()=>me(parseInt(t.dataset.buy,10))));const a=t("#btnReroll");a&&a.addEventListener("click",()=>{z.money<z.shop.rerollCost||(z.money-=z.shop.rerollCost,z.shop.rerolls+=1,z.shop.rerollCost=2+z.shop.rerolls,z.shop.items=pe(3),m("shuffle"),Dt(),W(),fe())}),t("#btnNextBlind").addEventListener("click",()=>{ee(),St()})}function me(t){const e=z.shop&&z.shop.items[t];if(!(!e||e.sold||z.money<e.price)){if("joker"===e.kind){if(z.jokers.length>=5)return void Ht("Все места для чайников заняты");z.money-=e.price,z.jokers.push({jid:e.id,count:1}),e.sold=!0,m("buy"),Dt(),Ht("«"+H(e.id).name+"» на полке")}else{const t=ue.find(t=>t.id===e.id);z.money-=e.price;const n=t.apply();e.sold=!0,m("buy"),n&&Ht(n,2100)}W(),Dt(),Rt(),_t(),fe()}}Ct.btnPlay.addEventListener("click",()=>vt()),Ct.btnDiscard.addEventListener("click",()=>xt()),t("#btnNew").addEventListener("click",()=>{z&&"game"===R&&"gameover"!==z.phase&&"victory"!==z.phase&&!window.confirm("Начать новую партию? Текущая будет потеряна.")||Ft()}),t("#btnContinue").addEventListener("click",Yt),t("#btnRules").addEventListener("click",ce),t("#btnHands").addEventListener("click",re),t("#btnMenu").addEventListener("click",de),t("#btnSound").addEventListener("click",()=>{d=!d,t("#btnSound").textContent=d?"♪":"♪̸",t("#btnSound").style.opacity=d?"1":".45";try{localStorage.setItem("tuz-i-sudba-sound",d?"1":"0")}catch(t){}d&&(h(),m("tick"))}),Ct.scrim.addEventListener("click",()=>{O&&(t("#btnStartBlind")||t("#btnTake")||t("#btnNextBlind")||t("#btnNewGame2")||t("#btnNewGame3")||ee())}),Ct.overlay.addEventListener("click",e=>{e.target===Ct.overlay&&(t("#btnStartBlind")||t("#btnTake")||t("#btnNextBlind")||t("#btnNewGame2")||t("#btnNewGame3")||ee())}),document.addEventListener("keydown",t=>{"game"===R&&z&&!O&&("Enter"===t.key?(t.preventDefault(),Ct.btnPlay.disabled||vt()):" "!==t.key&&"Backspace"!==t.key||(t.preventDefault(),Ct.btnDiscard.disabled||xt()))}),window.addEventListener("resize",()=>{z&&_t()}),window.addEventListener("orientationchange",()=>setTimeout(()=>{z&&_t()},180)),document.addEventListener("visibilitychange",()=>{document.hidden&&W()}),window.addEventListener("beforeunload",()=>W()),document.addEventListener("touchmove",t=>{t.target.closest&&t.target.closest("#app")&&!t.target.closest(".panel")&&t.preventDefault()},{passive:!1}),function(){try{"0"===localStorage.getItem("tuz-i-sudba-sound")&&(d=!1,t("#btnSound").textContent="♪̸",t("#btnSound").style.opacity=".45")}catch(t){}Bt(),Ut(),Qt("title");const e=()=>{h(),document.removeEventListener("pointerdown",e)};document.addEventListener("pointerdown",e)}();
+
+</script>
+<script id="ach-script">
+/* ============================================================
+   ТУЗ И СУДЬБА — система достижений (отдельный слой поверх игры)
+   29 достижений, localStorage, тосты, экран достижений.
+   ============================================================ */
+(function () {
+  "use strict";
+  var KEY = "tuz-i-sudba-ach-v1";
+
+  var CATS = [
+    { id: "combos", name: "Рецепты" },
+    { id: "score", name: "Аромат" },
+    { id: "economy", name: "Лавка" },
+    { id: "progress", name: "Сезоны" },
+    { id: "challenges", name: "Испытания" }
+  ];
+
+  var LIST = [
+    { id: "first_hand", cat: "combos", icon: "🍵", name: "Первая заварка", desc: "Заварите первый рецепт." },
+    { id: "combo_pair", cat: "combos", icon: "👥", name: "Дуэт", desc: "Соберите рецепт «Дуэт»." },
+    { id: "combo_two_pair", cat: "combos", icon: "⚖️", name: "Двойной дуэт", desc: "Соберите рецепт «Двойной дуэт»." },
+    { id: "combo_three", cat: "combos", icon: "🎯", name: "Трио", desc: "Соберите рецепт «Трио»." },
+    { id: "combo_straight", cat: "combos", icon: "🪜", name: "Каскад", desc: "Соберите рецепт «Каскад»." },
+    { id: "combo_flush", cat: "combos", icon: "💐", name: "Букет", desc: "Соберите рецепт «Букет»." },
+    { id: "combo_full_house", cat: "combos", icon: "🫖", name: "Полный чайник", desc: "Соберите рецепт «Полный чайник»." },
+    { id: "combo_four", cat: "combos", icon: "🎲", name: "Квартет", desc: "Соберите рецепт «Квартет»." },
+    { id: "combo_straight_flush", cat: "combos", icon: "🏅", name: "Идеальный купаж", desc: "Соберите рецепт «Идеальный купаж»." },
+    { id: "combo_flush_house", cat: "combos", icon: "💎", name: "Царский купаж", desc: "Соберите «Царский» или «Легендарный купаж»." },
+    { id: "score_1000", cat: "score", icon: "💥", name: "Тысяча ароматов", desc: "Соберите 1000 аромата одной заваркой." },
+    { id: "score_5000", cat: "score", icon: "🔥", name: "Пять тысяч", desc: "Соберите 5000 аромата одной заваркой." },
+    { id: "score_10000", cat: "score", icon: "🌋", name: "Десять тысяч", desc: "Соберите 10 000 аромата одной заваркой." },
+    { id: "total_50k", cat: "score", icon: "🏔️", name: "Богатый сезон", desc: "Соберите 50 000 аромата за одну партию." },
+    { id: "money_50", cat: "economy", icon: "💰", name: "Толстый кошелёк", desc: "Имейте $50 на счету." },
+    { id: "buy_10", cat: "economy", icon: "🛒", name: "Постоянный клиент", desc: "Купите 10 товаров в лавке за всё время." },
+    { id: "jokers_5", cat: "economy", icon: "🧺", name: "Полная полка", desc: "Соберите пять чайников одновременно." },
+    { id: "rare_joker", cat: "economy", icon: "👑", name: "Редкая находка", desc: "Купите чайник редкой редкости." },
+    { id: "first_win", cat: "progress", icon: "🥇", name: "Первый заказ", desc: "Обслужите первый заказ." },
+    { id: "boss_1", cat: "progress", icon: "⚔️", name: "Гость доволен", desc: "Обслужите первого капризного гостя." },
+    { id: "boss_8", cat: "progress", icon: "🏆", name: "Гроза капризов", desc: "Обслужите восемь капризных гостей за всё время." },
+    { id: "ante_8", cat: "progress", icon: "🧭", name: "Восьмой сезон", desc: "Дойдите до восьмого сезона." },
+    { id: "victory", cat: "progress", icon: "🌟", name: "Сезон закрыт", desc: "Пройдите игру до конца." },
+    { id: "wins_3", cat: "progress", icon: "🥂", name: "Хозяин лавки", desc: "Выиграйте три партии." },
+    { id: "no_discards", cat: "challenges", icon: "🚫", name: "Без единой замены", desc: "Обслужите заказ, не использовав замены." },
+    { id: "last_hand", cat: "challenges", icon: "⏳", name: "На последнем дыхании", desc: "Обслужите заказ последней заваркой." },
+    { id: "boss_first", cat: "challenges", icon: "⚡", name: "Молниеносно", desc: "Обслужите капризного гостя первой же заваркой." },
+    { id: "combos_all", cat: "challenges", icon: "🎓", name: "Знаток рецептов", desc: "Соберите все восемь базовых рецептов — от «Соло» до «Квартета»." },
+    { id: "hands_100", cat: "challenges", icon: "📚", name: "Сотня заварок", desc: "Заварите 100 рецептов за всё время." }
+  ];
+
+  var BY = {};
+  for (var li = 0; li < LIST.length; li++) BY[LIST[li].id] = LIST[li];
+
+  function defaults() {
+    return { handsPlayed: 0, purchases: 0, bossWins: 0, runsWon: 0, maxHandScore: 0, combos: {} };
+  }
+  function loadStore() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (p && p.v === 1) {
+          var st = defaults();
+          var ps = p.stats || {};
+          for (var k in st) if (Object.prototype.hasOwnProperty.call(ps, k)) st[k] = ps[k];
+          if (!st.combos || typeof st.combos !== "object") st.combos = {};
+          return { v: 1, unlocked: (p.unlocked && typeof p.unlocked === "object") ? p.unlocked : {}, stats: st };
+        }
+      }
+    } catch (e) {}
+    return { v: 1, unlocked: {}, stats: defaults() };
+  }
+  var store = loadStore();
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+  function unlockedCount() { var n = 0; for (var id in store.unlocked) if (BY[id]) n++; return n; }
+
+  /* ---------- тосты ---------- */
+  var toastWrap = null, toastQueue = [], toastBusy = false;
+
+  function nextToast() {
+    if (!toastWrap) { toastBusy = false; return; }
+    if (!toastQueue.length) { toastBusy = false; return; }
+    toastBusy = true;
+    var a = toastQueue.shift();
+    var el = document.createElement("div");
+    el.className = "ach-toast";
+    el.innerHTML = '<div class="ico">' + a.icon + '</div><div class="ttx"><div class="tt">достижение получено</div><div class="nn">' + a.name + '</div></div>';
+    toastWrap.appendChild(el);
+    try { if (typeof m === "function") m("coin"); } catch (e) {}
+    setTimeout(function () {
+      el.classList.add("out");
+      setTimeout(function () {
+        if (el.parentNode) el.parentNode.removeChild(el);
+        nextToast();
+      }, 300);
+    }, 2000);
+  }
+
+  function enqueueToast(a) { toastQueue.push(a); if (!toastBusy) nextToast(); }
+
+  function unlock(id) {
+    var a = BY[id];
+    if (!a || store.unlocked[id]) return false;
+    store.unlocked[id] = Date.now();
+    save();
+    enqueueToast(a);
+    return true;
+  }
+
+  /* ---------- проверки состояния (вызываются после событий и по таймеру) ---------- */
+  function tick() {
+    try {
+      if (typeof z !== "undefined" && z) {
+        if (z.money >= 50) unlock("money_50");
+        if (z.jokers && z.jokers.length >= 5) unlock("jokers_5");
+        if (z.ante >= 8) unlock("ante_8");
+        if (z.totalScore >= 50000) unlock("total_50k");
+      }
+      if (store.stats.handsPlayed >= 100) unlock("hands_100");
+      if (store.stats.purchases >= 10) unlock("buy_10");
+      if (store.stats.bossWins >= 8) unlock("boss_8");
+      if (store.stats.runsWon >= 3) unlock("wins_3");
+    } catch (e) {}
+  }
+
+  var COMBO_ACH = {
+    pair: "combo_pair", two_pair: "combo_two_pair", three: "combo_three",
+    straight: "combo_straight", flush: "combo_flush", full_house: "combo_full_house",
+    four: "combo_four", straight_flush: "combo_straight_flush"
+  };
+  var BASIC = ["high_card", "pair", "two_pair", "three", "straight", "flush", "full_house", "four"];
+
+  function afterPlay(before, type) {
+    if (!z || z.handsLeft !== before.handsLeft - 1) return;
+    store.stats.handsPlayed += 1;
+    if (z.roundScore > before.roundScore) {
+      var gain = z.roundScore - before.roundScore;
+      if (gain > store.stats.maxHandScore) store.stats.maxHandScore = gain;
+      if (gain >= 1000) unlock("score_1000");
+      if (gain >= 5000) unlock("score_5000");
+      if (gain >= 10000) unlock("score_10000");
+    }
+    if (type) {
+      store.stats.combos[type] = true;
+      if (COMBO_ACH[type]) unlock(COMBO_ACH[type]);
+      if (type === "flush_house" || type === "flush_five") unlock("combo_flush_house");
+      var all = true;
+      for (var i = 0; i < BASIC.length; i++) if (!store.stats.combos[BASIC[i]]) { all = false; break; }
+      if (all) unlock("combos_all");
+    }
+    if (store.stats.handsPlayed === 1) unlock("first_hand");
+    save();
+    tick();
+  }
+
+  /* ---------- обёртки над функциями игры ---------- */
+  function wrapPlay() {
+    var orig = window.vt;
+    if (typeof orig !== "function") return;
+    window.vt = async function () {
+      var before = { handsLeft: (typeof z !== "undefined" && z) ? z.handsLeft : 0, roundScore: (typeof z !== "undefined" && z) ? z.roundScore : 0 };
+      var type = null;
+      try {
+        if (typeof z !== "undefined" && z && z.selected && z.selected.length) {
+          var cards = z.hand.filter(function (c) { return z.selected.indexOf(c.id) >= 0; });
+          if (cards.length) { var combo = mt(cards); if (combo) type = combo.type; }
+        }
+      } catch (e) {}
+      var res = await orig.apply(this, arguments);
+      try { afterPlay(before, type); } catch (e) {}
+      return res;
+    };
+  }
+
+  function wrapWinRound() {
+    var orig = window.Mt;
+    if (typeof orig !== "function") return;
+    window.Mt = function () {
+      var r = orig.apply(this, arguments);
+      try {
+        var bt = z.blind && z.blind.type;
+        unlock("first_win");
+        if (bt === "boss") {
+          store.stats.bossWins += 1;
+          unlock("boss_1");
+          try { if (z.handsLeft === et() - 1) unlock("boss_first"); } catch (e) {}
+          if (store.stats.bossWins >= 8) unlock("boss_8");
+        }
+        if (z.handsLeft === 0) unlock("last_hand");
+        try { if (z.discardsLeft === nt()) unlock("no_discards"); } catch (e) {}
+        save();
+        tick();
+      } catch (e) {}
+      return r;
+    };
+  }
+
+  function wrapLoseRound() {
+    var orig = window.jt;
+    if (typeof orig !== "function") return;
+    window.jt = function () {
+      var r = orig.apply(this, arguments);
+      try { save(); tick(); } catch (e) {}
+      return r;
+    };
+  }
+
+  function wrapVictory() {
+    var orig = window.oe;
+    if (typeof orig !== "function") return;
+    window.oe = function () {
+      var r = orig.apply(this, arguments);
+      try {
+        store.stats.runsWon += 1;
+        unlock("victory");
+        save();
+        tick();
+      } catch (e) {}
+      return r;
+    };
+  }
+
+  function wrapNextBlind() {
+    var orig = window.St;
+    if (typeof orig !== "function") return;
+    window.St = function () {
+      var r = orig.apply(this, arguments);
+      try { tick(); save(); } catch (e) {}
+      return r;
+    };
+  }
+
+  function wrapNewGame() {
+    var orig = window.Ft;
+    if (typeof orig !== "function") return;
+    window.Ft = function () {
+      var r = orig.apply(this, arguments);
+      try { tick(); } catch (e) {}
+      return r;
+    };
+  }
+
+  function wrapBuy() {
+    var orig = window.me;
+    if (typeof orig !== "function") return;
+    window.me = function () {
+      var beforeMoney = (typeof z !== "undefined" && z) ? z.money : 0;
+      var beforeJids = (typeof z !== "undefined" && z && z.jokers) ? z.jokers.map(function (j) { return j.jid; }) : [];
+      var r = orig.apply(this, arguments);
+      try {
+        if (z && z.money < beforeMoney) {
+          store.stats.purchases += 1;
+          if (z.jokers) {
+            var added = z.jokers.filter(function (j) { return beforeJids.indexOf(j.jid) < 0; });
+            if (added.length) {
+              try { if (H(added[0].jid).rarity === "rare") unlock("rare_joker"); } catch (e) {}
+            }
+          }
+          save();
+          tick();
+        }
+      } catch (e) {}
+      return r;
+    };
+  }
+
+  /* ---------- экран достижений ---------- */
+  function achPanelHTML() {
+    var got = unlockedCount();
+    var html = '<h2>Достижения</h2><p class="sub">открыто ' + got + ' из ' + LIST.length + '</p>' +
+      '<div class="ach-bar"><i style="width:' + Math.round(got / LIST.length * 100) + '%"></i></div>';
+    for (var ci = 0; ci < CATS.length; ci++) {
+      var cat = CATS[ci];
+      html += '<div class="ach-cat">' + cat.name + '</div><div class="ach-list">';
+      for (var i = 0; i < LIST.length; i++) {
+        var a = LIST[i];
+        if (a.cat !== cat.id) continue;
+        var ok = !!store.unlocked[a.id];
+        html += '<div class="ach-item' + (ok ? ' got' : '') + '">' +
+          '<div class="ic">' + a.icon + '</div>' +
+          '<div class="tx"><div class="nm">' + a.name + '</div><div class="ds">' + a.desc + '</div></div>' +
+          '<div class="mk">' + (ok ? '✓' : '·') + '</div></div>';
+      }
+      html += '</div>';
+    }
+    html += '<div class="actions"><button class="btn btn-brass" id="closeX">Закрыть</button></div>';
+    return html;
+  }
+
+  function dismissToasts() {
+    toastQueue.length = 0;
+    toastBusy = false;
+    if (toastWrap) {
+      var els = toastWrap.querySelectorAll(".ach-toast");
+      for (var i = 0; i < els.length; i++) if (els[i].parentNode) els[i].parentNode.removeChild(els[i]);
+    }
+  }
+
+  function openAch() {
+    dismissToasts();
+    try { if (typeof ee === "function") ee(); } catch (e) {}
+    try { if (typeof te === "function") te(achPanelHTML(), "dark"); } catch (e) {}
+  }
+
+  function injectPauseAch() {
+    try {
+      var actions = document.querySelector("#overlay.on .panel .actions");
+      if (!actions || !document.getElementById("btnAbandon") || document.getElementById("btnAch2")) return;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn btn-line";
+      b.id = "btnAch2";
+      b.textContent = "Достижения";
+      var ab = document.getElementById("btnAbandon");
+      actions.insertBefore(b, ab);
+      b.addEventListener("click", openAch);
+    } catch (e) {}
+  }
+
+  /* ---------- статичные кнопки и DOM ---------- */
+  function ensureDom() {
+    if (!document.getElementById("achToastWrap")) {
+      toastWrap = document.createElement("div");
+      toastWrap.id = "achToastWrap";
+      document.body.appendChild(toastWrap);
+    } else toastWrap = document.getElementById("achToastWrap");
+
+    var links = document.querySelector(".title-links");
+    if (links && !document.getElementById("btnAch")) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "link"; b.id = "btnAch"; b.textContent = "Достижения";
+      links.appendChild(b);
+      b.addEventListener("click", openAch);
+    }
+
+    var menu = document.getElementById("btnMenu");
+    if (menu && !document.getElementById("btnAchHud")) {
+      var hb = document.createElement("button");
+      hb.type = "button"; hb.className = "icon-btn"; hb.id = "btnAchHud";
+      hb.setAttribute("aria-label", "Достижения"); hb.textContent = "🏆";
+      hb.style.fontSize = "15px";
+      menu.parentNode.insertBefore(hb, menu.nextSibling);
+      hb.addEventListener("click", openAch);
+    }
+    if (menu && !menu.__achBound) {
+      menu.__achBound = true;
+      menu.addEventListener("click", function () { setTimeout(injectPauseAch, 0); });
+    }
+
+    var cont = document.getElementById("btnContinue");
+    if (cont && !cont.__achBound) {
+      cont.__achBound = true;
+      cont.addEventListener("click", function () { setTimeout(function () { try { tick(); } catch (e) {} }, 80); });
+    }
+  }
+
+  /* ---------- запуск ---------- */
+  try {
+    ensureDom();
+    wrapPlay();
+    wrapWinRound();
+    wrapLoseRound();
+    wrapVictory();
+    wrapNextBlind();
+    wrapNewGame();
+    wrapBuy();
+    tick();
+    setInterval(tick, 500);
+  } catch (e) {}
+
+  window.Ach = {
+    list: LIST, cats: CATS,
+    get store() { return store; },
+    get unlockedCount() { return unlockedCount(); },
+    unlock: unlock, open: openAch, tick: tick
+  };
+})();
+
+</script>
+<script id="master-script">
+/* ============================================================
+   ТИХИЙ НАСТОЙ — мастерство, рекорды, визитка мастера
+   - каждая победа повышает уровень мастерства;
+   - каждый уровень увеличивает цели заказов на 25%;
+   - постоянные рекорды и кнопка «Поделиться».
+   ============================================================ */
+(function () {
+  "use strict";
+  var KEY = "tuz-i-sudba-master-v1";
+  var BEST_KEY = "tuz-i-sudba-best-v1";
+  var LEVEL_BONUS = 1.25;
+
+  function clampInt(v, d) { return (typeof v === "number" && isFinite(v) && v >= 0) ? Math.floor(v) : d; }
+  function defaults() { return { v: 1, level: 1, wins: 0, runs: 0, bestSeason: 0, bestScore: 0, bestHand: "" }; }
+  function load() {
+    try {
+      var p = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (p && p.v === 1) {
+        var d = defaults();
+        d.level = Math.max(1, clampInt(p.level, 1));
+        d.wins = clampInt(p.wins, 0);
+        d.runs = clampInt(p.runs, 0);
+        d.bestSeason = Math.min(8, clampInt(p.bestSeason, 0));
+        d.bestScore = clampInt(p.bestScore, 0);
+        d.bestHand = typeof p.bestHand === "string" ? p.bestHand : "";
+        return d;
+      }
+    } catch (e) {}
+    return defaults();
+  }
+  var profile = load();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(profile)); } catch (e) {} }
+  function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function fmtX(m) {
+    var s = (Math.round(m * 100) / 100).toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+    return "×" + s.replace(".", ",");
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (ch) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]; }); }
+  function mult() { return Math.pow(LEVEL_BONUS, Math.max(0, (profile.level || 1) - 1)); }
+  function rankTitle(l) {
+    if (l <= 1) return "Подмастерье";
+    if (l <= 3) return "Чайный мастер";
+    if (l <= 6) return "Мастер лавки";
+    if (l <= 10) return "Гранд-мастер";
+    return "Легенда настоя";
+  }
+  function best() {
+    try {
+      var b = JSON.parse(localStorage.getItem(BEST_KEY) || "null");
+      return (b && typeof b.score === "number") ? b : null;
+    } catch (e) { return null; }
+  }
+  function syncBest() {
+    var b = best();
+    if (b && b.score > (profile.bestScore || 0)) {
+      profile.bestScore = b.score;
+      profile.bestHand = b.hand || "";
+      save();
+    }
+  }
+  function noteSeason() {
+    try {
+      if (typeof z === "undefined" || !z || !z.blind) return;
+      var s = Math.min(8, Math.max(1, z.ante || 1));
+      if (s > (profile.bestSeason || 0)) { profile.bestSeason = s; save(); }
+    } catch (e) {}
+  }
+  function toast(msg) { try { if (typeof window.Ht === "function") window.Ht(msg, 2200); } catch (e) {} }
+
+  /* ---------- визитка и шаринг ---------- */
+  function shareText() {
+    return [
+      "🏆 «Тихий настой» — визитка мастера",
+      "",
+      "Мастерство: " + profile.level + " · " + rankTitle(profile.level),
+      "Побед: " + profile.wins + " · лучший сезон: " + (profile.bestSeason || "—"),
+      "Лучший аромат: " + (profile.bestScore ? fmt(profile.bestScore) : "—") + (profile.bestHand ? " · " + profile.bestHand : ""),
+      "Партий: " + profile.runs + " · сложность: цели " + fmtX(mult())
+    ].join("\n");
+  }
+
+  function showShareText(text) {
+    try { if (typeof ee === "function") ee(); } catch (e) {}
+    try {
+      if (typeof te === "function") {
+        te('<h2>Текст визитки</h2><p class="sub">скопируйте вручную</p><pre class="share-pre">' + esc(text) + '</pre><div class="actions"><button class="btn btn-brass" id="closeX">Закрыть</button></div>', "dark");
+      }
+    } catch (e) {}
+  }
+
+  function copyCard(text) {
+    function legacy() {
+      var ok = false;
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+        ok = document.execCommand("copy");
+        ta.remove();
+      } catch (e) {}
+      if (ok) toast("Визитка скопирована — покажите друзьям");
+      else showShareText(text);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { toast("Визитка скопирована — покажите друзьям"); },
+          legacy
+        );
+      } else legacy();
+    } catch (e) { legacy(); }
+  }
+
+  function shareResult() {
+    var text = shareText();
+    if (navigator.share) {
+      try {
+        navigator.share({ title: "Тихий настой — визитка мастера", text: text }).then(
+          function () { toast("Спасибо, что поделились!"); },
+          function (err) { if (!err || err.name !== "AbortError") copyCard(text); }
+        );
+        return;
+      } catch (e) {}
+    }
+    copyCard(text);
+  }
+
+  function openMasterCard() {
+    try { if (typeof ee === "function") ee(); } catch (e) {}
+    var html = '<h2>Визитка мастера</h2><p class="sub">«Тихий настой» · чем гордиться</p>' +
+      '<div class="master-badge"><div class="mb-k">мастерство</div><div class="mb-v">' + profile.level + '</div><div class="mb-r">' + rankTitle(profile.level) + '</div></div>' +
+      '<div class="stat-row"><span class="k">побед</span><span class="v">' + profile.wins + '</span></div>' +
+      '<div class="stat-row"><span class="k">лучший сезон</span><span class="v">' + (profile.bestSeason || "—") + '</span></div>' +
+      '<div class="stat-row"><span class="k">лучший аромат</span><span class="v">' + (profile.bestScore ? fmt(profile.bestScore) : "—") + (profile.bestHand ? " · " + esc(profile.bestHand) : "") + '</span></div>' +
+      '<div class="stat-row"><span class="k">партий сыграно</span><span class="v">' + profile.runs + '</span></div>' +
+      '<div class="stat-row"><span class="k">цели заказов</span><span class="v">' + fmtX(mult()) + '</span></div>' +
+      '<div class="actions"><button class="btn btn-brass" id="btnMasterShare">Поделиться</button><button class="btn btn-ghost" id="closeX">Закрыть</button></div>';
+    try { if (typeof te === "function") te(html, "dark"); } catch (e) { return; }
+    var btn = document.getElementById("btnMasterShare");
+    if (btn) btn.addEventListener("click", shareResult);
+  }
+
+  /* ---------- мастерство в паузе ---------- */
+  function injectPauseMaster() {
+    try {
+      var panel = document.querySelector("#overlay.on .panel");
+      if (!panel || !document.getElementById("btnAbandon") || panel.querySelector(".pause-master")) return;
+      var actions = panel.querySelector(".actions");
+      if (!actions) return;
+      var row = document.createElement("div");
+      row.className = "stat-row pause-master";
+      row.innerHTML = '<span class="k">мастерство</span><span class="v">' + profile.level + ' · ' + rankTitle(profile.level) + ' · цели ' + fmtX(mult()) + '</span>';
+      actions.parentNode.insertBefore(row, actions);
+    } catch (e) {}
+  }
+
+  /* ---------- строка на титуле ---------- */
+  function updateTitleMaster() {
+    var el = document.getElementById("bestLine");
+    if (!el) return;
+    var b = best();
+    var rec = b ? "лучший аромат: " + fmt(b.score) + (b.hand ? " · " + esc(b.hand) : "") : "рекорд пока не установлен";
+    el.innerHTML = '<span class="bl-rec">' + rec + '</span><span class="bl-lvl">мастерство ' + profile.level + ' · побед ' + profile.wins + ' · визитка <i>›</i></span>';
+    el.setAttribute("aria-label", "Визитка мастера: мастерство " + profile.level + ", побед " + profile.wins);
+    el.title = "Открыть визитку мастера";
+  }
+
+  function setupTitleButton() {
+    var p = document.getElementById("bestLine");
+    if (!p || p.tagName === "BUTTON") return;
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.id = "bestLine"; btn.className = "best best-btn";
+    p.parentNode.replaceChild(btn, p);
+    btn.addEventListener("click", openMasterCard);
+  }
+
+  /* ---------- победа ---------- */
+  function enhanceVictory(prevLevel) {
+    var panel = document.querySelector("#overlay .panel");
+    if (!panel) return;
+    var actions = panel.querySelector(".actions");
+    if (!actions) return;
+    if (panel.querySelector(".master-rise")) return;
+    var newMult = Math.pow(LEVEL_BONUS, prevLevel); // profile.level === prevLevel + 1
+    var div = document.createElement("div");
+    div.className = "master-rise";
+    div.innerHTML = '<div class="mr-k">мастерство повышено</div>' +
+      '<div class="mr-v">' + prevLevel + '<i>→</i>' + profile.level + '</div>' +
+      '<div class="mr-s">' + rankTitle(profile.level) + ' · побед: ' + profile.wins + '<br>цели следующих заказов ' + fmtX(newMult) + '</div>';
+    actions.parentNode.insertBefore(div, actions);
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "btn btn-line"; btn.id = "btnShareWin"; btn.textContent = "Поделиться визиткой";
+    actions.insertBefore(btn, actions.firstChild);
+    btn.addEventListener("click", shareResult);
+  }
+
+  function onVictory() {
+    var prevLevel = profile.level || 1;
+    profile.wins = (profile.wins || 0) + 1;
+    profile.level = prevLevel + 1;
+    profile.bestSeason = Math.max(profile.bestSeason || 0, 8);
+    syncBest();
+    save();
+    updateTitleMaster();
+    enhanceVictory(prevLevel);
+  }
+
+  /* ---------- хуки на функции игры ---------- */
+  function wrap(orig, after) {
+    if (typeof orig !== "function") return orig;
+    return function () {
+      var r = orig.apply(this, arguments);
+      try { after(r, arguments); } catch (e) {}
+      return r;
+    };
+  }
+
+  var origF = window.F;
+  if (typeof origF === "function") {
+    window.F = function (ante, roundIndex) {
+      var b = origF.apply(this, arguments);
+      try { if (b && typeof b.target === "number") b.target = Math.round(b.target * mult()); } catch (e) {}
+      return b;
+    };
+  }
+
+  if (typeof window.Ut === "function") {
+    var origUt = window.Ut;
+    window.Ut = wrap(origUt, function () { updateTitleMaster(); });
+  }
+
+  if (typeof window.oe === "function") {
+    var prevOe = window.oe;
+    window.oe = function () {
+      // На победе раунд уже зачислен в totalScore при «Забрать»; обнуляем
+      // roundScore, чтобы итог партии и рекорд не считали финальный заказ дважды.
+      try { if (typeof z !== "undefined" && z && z.roundScore) z.roundScore = 0; } catch (e) {}
+      var r = prevOe.apply(this, arguments);
+      try { onVictory(); } catch (e) {}
+      return r;
+    };
+  }
+
+  if (typeof window.jt === "function") {
+    window.jt = wrap(window.jt, function () { syncBest(); noteSeason(); save(); });
+  }
+
+  if (typeof window.Ft === "function") {
+    var origFt = window.Ft;
+    window.Ft = function () {
+      profile.runs = (profile.runs || 0) + 1;
+      save();
+      var r = origFt.apply(this, arguments);
+      try { updateTitleMaster(); } catch (e) {}
+      return r;
+    };
+  }
+
+  /* ---------- запуск ---------- */
+  try {
+    setupTitleButton();
+    syncBest();
+    noteSeason();
+    updateTitleMaster();
+    var menuBtn = document.getElementById("btnMenu");
+    if (menuBtn) menuBtn.addEventListener("click", function () { setTimeout(injectPauseMaster, 0); });
+    setInterval(function () { noteSeason(); }, 900);
+  } catch (e) {}
+
+  window.Mastery = {
+    get profile() { return profile; },
+    get mult() { return mult(); },
+    rankTitle: rankTitle,
+    shareText: shareText,
+    share: shareResult,
+    open: openMasterCard,
+    refresh: updateTitleMaster,
+    save: save
+  };
+})();
 
 </script>
 </body>
