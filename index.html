@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="gl-loading">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffdfd3">
+<meta name="color-scheme" content="light">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -279,9 +280,47 @@ body.campaign-modal-open #toast{opacity:0!important;visibility:hidden!important}
   .coronation-fine{margin-top:7px}
 }
 
+/* Первый вход: подпись к титульной шкале сложности видна только до выбора. */
+#scr-title .title-inner.title-clean .title-play-cap.is-visible{display:flex!important}
+@media (height<=600px),(width<=350px){#scr-title .title-inner.title-clean.campaign-choosing{gap:8px}}
+
+</style>
+<style id="boot-loader-style">
+html.gl-loading{background:#f7e4d7}
+html.gl-loading body{background:#f7e4d7}
+#gameLoader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:calc(26px + env(safe-area-inset-top)) 24px calc(26px + env(safe-area-inset-bottom));text-align:center;color:#263c47;font-family:"Jost","Bahnschrift","Segoe UI",sans-serif;background:radial-gradient(120% 82% at 50% 18%,#ffe9c6 0%,#ffcbb6 37%,#f1b1b5 68%,#c3d8df 100%);opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease}
+#gameLoader.gl-out{opacity:0;visibility:hidden;pointer-events:none}
+#gameLoader .gl-frame{position:absolute;inset:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));z-index:2;border:1px solid #7a43352b;border-radius:3px;pointer-events:none}
+#gameLoader .gl-frame:before{content:"";position:absolute;inset:5px;border:1px solid #7a43351f}
+#gameLoader .gl-sun{position:absolute;top:50%;left:50%;width:min(82vw,330px);aspect-ratio:1;border-radius:50%;background:linear-gradient(#ffe6a7 0%,#ffc985 33%,#ffa68c 64%,#ff849f 100%);box-shadow:0 0 70px #ffe7b6a6;opacity:.64;transform:translate(-50%,-54%);-webkit-mask-image:repeating-linear-gradient(to bottom,#000 0 15px,#0000 15px 21px);mask-image:repeating-linear-gradient(to bottom,#000 0 15px,#0000 15px 21px);pointer-events:none}
+#gameLoader:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(118deg,#00000005 0 1px,#0000 1px 5px);pointer-events:none}
+#gameLoader .gl-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%;max-width:330px}
+#gameLoader .gl-seal{display:grid;place-items:center;width:39px;height:39px;border:1px solid #8c4b3d70;border-radius:50%;background:#fff7e5a6;color:#8d4a39;font-size:17px;line-height:1;box-shadow:inset 0 0 0 4px #fff8e536}
+#gameLoader .gl-kicker{margin-top:12px;font-size:8.5px;font-weight:500;letter-spacing:.31em;text-indent:.31em;line-height:1;text-transform:uppercase;color:#a1543f}
+#gameLoader .gl-mark{display:flex;flex-direction:column;align-items:center;margin:3px 0 6px;font-family:"Poiret One","Jost","Georgia",serif;font-weight:400;font-size:clamp(72px,23vw,100px);line-height:.78;letter-spacing:.055em;text-indent:.055em;color:#22353f;text-shadow:0 2px 0 #fff7}
+#gameLoader .gl-mark .gl-vi{display:block;padding-left:.38em;font-size:.55em;line-height:1;letter-spacing:.33em;color:#225a73}
+#gameLoader .gl-sub{font-family:"Poiret One","Jost","Georgia",serif;font-size:clamp(23px,6.4vw,29px);font-weight:400;letter-spacing:.14em;text-indent:.14em;line-height:1.1;text-transform:uppercase;color:#51433d}
+#gameLoader .gl-progress{position:relative;width:min(58vw,176px);height:3px;margin-top:28px;overflow:hidden;border-radius:99px;background:#ffffff66;box-shadow:inset 0 1px 2px #5b302126}
+#gameLoader .gl-progress i{display:block;width:42%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ff896f,#ffd0a1);animation:glRun 1.35s ease-in-out infinite}
+#gameLoader .gl-note{margin-top:11px;font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#703c31}
+@keyframes glRun{0%{transform:translateX(-130%)}100%{transform:translateX(330%)}}
+@media (max-height:600px){#gameLoader .gl-seal{width:34px;height:34px;font-size:15px}#gameLoader .gl-kicker{margin-top:9px}#gameLoader .gl-mark{font-size:clamp(64px,20vw,84px);margin-top:1px}#gameLoader .gl-sub{font-size:22px}#gameLoader .gl-progress{margin-top:21px}#gameLoader .gl-note{margin-top:9px}}
+@media (prefers-reduced-motion:reduce){#gameLoader .gl-progress i{animation:glPulse 1.5s ease-in-out infinite}@keyframes glPulse{0%,100%{transform:none;opacity:.55}50%{transform:translateX(86%);opacity:1}}}
 </style>
 </head>
 <body>
+<div id="gameLoader" role="status" aria-live="polite" aria-label="Загрузка игры VICE VI">
+<div class="gl-frame" aria-hidden="true"></div>
+<div class="gl-sun" aria-hidden="true"></div>
+<div class="gl-inner">
+<div class="gl-seal" aria-hidden="true">✦</div>
+<div class="gl-kicker">Vice City · 1986</div>
+<div class="gl-mark" aria-hidden="true"><span>VICE</span><span class="gl-vi">VI</span></div>
+<div class="gl-sub">Неоновый куш</div>
+<div class="gl-progress" aria-hidden="true"><i></i></div>
+<div class="gl-note">Загружаем город…</div>
+</div>
+</div>
 <div id="app">
 
 
@@ -410,7 +449,6 @@ body.campaign-modal-open #toast{opacity:0!important;visibility:hidden!important}
   var baseChoose = null;
   var leWrapped = false;
   var tickBusy = false;
-  var gateEl = null;
   var coronationEl = null;
   var resetEl = null;
   var lastFocus = null;
@@ -546,81 +584,76 @@ body.campaign-modal-open #toast{opacity:0!important;visibility:hidden!important}
     if (!api || baseChoose) return;
     baseChoose = api.choose;
     api.choose = function (id, notify) {
-      if (asDiff(id) && camp && camp.chosen) {
+      if (!asDiff(id)) return;
+      if (!camp) return baseChoose.apply(this, arguments);
+      if (camp.chosen) {
         // До короны выбор закреплён. После неё сложность меняется только
         // через «Начать новую игру»: кампания сбрасывается, и выбор снова открыт.
         toast("Сложность закреплена до короны", 1800);
         sound("deny");
         return;
       }
-      return baseChoose.apply(this, arguments);
+      // До первого выбора API ведёт себя как нажатие варианта на титуле:
+      // так выбор нельзя «потерять» в обход кампании.
+      chooseDifficultyOnTitle(id);
     };
   }
-  function chooseFromGate(id) {
+  function chooseDifficultyOnTitle(id) {
     if (!asDiff(id) || !camp || camp.chosen) return;
+    var fromPicker = document.activeElement && document.activeElement.closest && document.activeElement.closest("#diffPick");
     callChoose(id, false);
     camp.chosen = true;
     camp.difficulty = id;
     saveCampaign();
-    closeGate();
     sound("radio");
     normalizeRunDifficulty();
     refresh();
+    if (fromPicker) {
+      try { var next = document.getElementById("btnNew"); if (next) next.focus({ preventScroll: true }); } catch (e) {}
+    }
   }
-  function ensureGate() {
-    if (gateEl) return gateEl;
-    var ds = defs();
-    var html = '<div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle" aria-describedby="gateSub">' +
-      '<div class="gate-kicker">VICE CITY · 1986</div>' +
-      '<h2 id="gateTitle">Выберите сложность</h2>' +
-      '<p class="gate-sub" id="gateSub">Она останется с вами до короны.</p>' +
-      '<div class="gate-list">';
-    ["easy", "normal", "hard"].forEach(function (id) {
-      var d = ds[id] || {};
-      var stars = "";
-      for (var i = 1; i <= 3; i++) stars += '<i' + (i <= (d.starCount || 0) ? ' class="on"' : '') + '>★</i>';
-      html += '<button type="button" class="gate-opt" data-diff="' + id + '">' +
-        '<span class="gate-stars" aria-hidden="true">' + stars + '</span>' +
-        '<span class="gate-body"><b>' + (d.name || id) + '</b><em>' + (d.tier || "") + '</em>' +
-        '<small>' + (d.effect || "") + '</small></span></button>';
-    });
-    html += '</div><p class="gate-note">Выбор можно изменить только после получения титула «Босс Вайс-Сити».</p></div>';
-    gateEl = document.createElement("div");
-    gateEl.id = "difficultyGate";
-    gateEl.className = "campaign-modal gate-modal";
-    gateEl.hidden = true;
-    gateEl.innerHTML = html;
-    gateEl.addEventListener("click", function (ev) {
-      var b = ev.target && ev.target.closest ? ev.target.closest("[data-diff]") : null;
-      if (b) chooseFromGate(b.getAttribute("data-diff"));
-    });
-    document.body.appendChild(gateEl);
-    return gateEl;
-  }
-  function showGate() {
-    var g = ensureGate();
-    lastFocus = document.activeElement;
-    g.hidden = false;
-    syncInert();
-    var first = g.querySelector(".gate-opt");
-    if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
-  }
-  function closeGate() {
-    if (!gateEl) return;
-    gateEl.hidden = true;
-    syncInert();
+  // Титульная шкала сложности. До выбора она — единственный способ выбрать
+  // режим, после выбора остаётся закреплённой до короны (см. updateDifficultyState).
+  function bindTitlePicker() {
+    if (bindTitlePicker.done) return;
+    bindTitlePicker.done = true;
+    document.addEventListener("click", function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target : null;
+      if (!t || !camp) return;
+      var opt = t.closest("#diffPick .diff-opt");
+      if (opt) {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        if (camp.chosen) {
+          toast("Сложность закреплена до короны", 1800);
+          sound("deny");
+          refresh();
+          return;
+        }
+        chooseDifficultyOnTitle(opt.getAttribute("data-diff"));
+        return;
+      }
+      if (!camp.chosen && t.closest("#btnNew, #btnContinue")) {
+        // Не даём начать партию, пока игрок не выбрал сложность в титуле.
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        toast("Сначала выберите сложность", 1700);
+        sound("deny");
+        var first = document.querySelector("#diffPick .diff-opt");
+        if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+      }
+    }, true);
   }
   function ensureDifficultyState() {
     var play = document.querySelector(".title-play");
     if (!play) return null;
-    var pick = document.getElementById("diffPick");
-    if (pick) pick.hidden = true; // выбор уже сделан, до короны шкала не нужна
     var state = document.getElementById("difficultyState");
     if (!state) {
       state = document.createElement("div");
       state.id = "difficultyState";
       state.className = "difficulty-state";
       state.setAttribute("role", "note");
+      var pick = document.getElementById("diffPick");
       if (pick && pick.parentNode) pick.insertAdjacentElement("afterend", state);
       else play.insertBefore(state, play.firstChild);
     }
@@ -629,7 +662,38 @@ body.campaign-modal-open #toast{opacity:0!important;visibility:hidden!important}
   function updateDifficultyState() {
     var el = ensureDifficultyState();
     if (!el) return;
-    if (!camp || !camp.chosen || camp.crowned) { el.hidden = true; return; }
+    var pick = document.getElementById("diffPick");
+    var cap = document.querySelector(".title-play-cap");
+    var inner = document.querySelector(".title-inner");
+    if (inner) inner.classList.toggle("campaign-choosing", !camp || !camp.chosen);
+    if (!camp || !camp.chosen) {
+      // Первый вход: шкала остаётся на титуле. Ни один режим не подсвечен как
+      // выбранный, пока игрок сам не нажмёт вариант.
+      el.hidden = true;
+      if (cap) {
+        cap.textContent = "выберите сложность";
+        cap.classList.add("is-visible");
+      }
+      if (pick) {
+        pick.hidden = false;
+        var opts = pick.querySelectorAll(".diff-opt");
+        for (var i = 0; i < opts.length; i++) {
+          opts[i].classList.remove("on");
+          opts[i].setAttribute("aria-pressed", "false");
+        }
+      }
+      return;
+    }
+    if (cap) {
+      cap.textContent = "уровень розыска";
+      cap.classList.remove("is-visible");
+    }
+    if (camp.crowned) {
+      el.hidden = true;
+      if (pick) pick.hidden = true;
+      return;
+    }
+    if (pick) pick.hidden = true;
     var id = diffId(), d = defs()[id] || {};
     var html = '<span class="ds-k">сложность</span><b class="ds-v">' + (d.stars || "") + " " + (d.name || "") +
       '</b><span class="ds-lock">🔒 до короны</span>';
@@ -706,7 +770,7 @@ body.campaign-modal-open #toast{opacity:0!important;visibility:hidden!important}
   // ---------- общие модалки ----------
   function visibleModals() {
     var out = [];
-    [gateEl, coronationEl, resetEl].forEach(function (el) {
+    [coronationEl, resetEl].forEach(function (el) {
       if (el && !el.hidden) out.push(el);
     });
     return out;
@@ -1149,6 +1213,7 @@ body.campaign-modal-open #toast{opacity:0!important;visibility:hidden!important}
   function bindOnce() {
     if (bindOnce.done) return;
     bindOnce.done = true;
+    bindTitlePicker();
     window.addEventListener("resize", function () { setTimeout(refresh, 60); });
     document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
   }
@@ -1164,14 +1229,13 @@ body.campaign-modal-open #toast{opacity:0!important;visibility:hidden!important}
     ensureDifficultyState();
     ensureNewGameButton();
     ensureLeWrapped();
-    if (!camp.chosen) showGate();
     bindOnce();
     refresh();
     setInterval(refresh, 350);
     window.GtaCampaign = {
       get campaign() { return camp; },
       refresh: refresh,
-      chooseDifficulty: chooseFromGate,
+      chooseDifficulty: chooseDifficultyOnTitle,
       rankName: rankName,
       finalEligible: finalEligible,
       reset: resetCampaign
@@ -1182,6 +1246,44 @@ body.campaign-modal-open #toast{opacity:0!important;visibility:hidden!important}
   else init();
 })();
 
+</script>
+<script id="boot-loader-script">
+/* Экран загрузки живёт вне игрового слоя: он виден с первого кадра и
+   убирается, когда игра готова, но не раньше, чем через ~0,95 с от старта. */
+(function () {
+  "use strict";
+  var el = document.getElementById("gameLoader");
+  if (!el) return;
+  var start = (window.performance && performance.now) ? performance.now() : Date.now();
+  var minShow = 950, maxShow = 7000, hidden = false;
+  var fontsReady = !(document.fonts && document.fonts.ready);
+  if (!fontsReady) document.fonts.ready.then(function () { fontsReady = true; }, function () { fontsReady = true; });
+  function hide() {
+    if (hidden) return;
+    hidden = true;
+    el.classList.add("gl-out");
+    try { document.documentElement.classList.remove("gl-loading"); } catch (e) {}
+    setTimeout(function () {
+      if (el && el.parentNode) el.parentNode.removeChild(el);
+    }, 520);
+  }
+  function reveal() {
+    var now = (window.performance && performance.now) ? performance.now() : Date.now();
+    var elapsed = now - start;
+    setTimeout(hide, Math.max(0, minShow - elapsed));
+  }
+  function whenReady() {
+    reveal();
+  }
+  function waitForGame() {
+    var elapsed = ((window.performance && performance.now) ? performance.now() : Date.now()) - start;
+    if ((window.GtaCampaign && fontsReady) || elapsed >= maxShow) whenReady();
+    else setTimeout(waitForGame, 50);
+  }
+  if (document.readyState === "complete") waitForGame();
+  else window.addEventListener("load", waitForGame, { once: true });
+  setTimeout(hide, 10000); // последний предохранитель, даже если load не случился
+})();
 </script>
 </body>
 </html>
